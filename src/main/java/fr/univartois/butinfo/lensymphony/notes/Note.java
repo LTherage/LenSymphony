@@ -34,6 +34,20 @@ package fr.univartois.butinfo.lensymphony.notes;
 public interface Note {
 
     /**
+     * Returns the pitch of the note.
+     *
+     * @return The pitch of the note, or null if this is a silence.
+     */
+    NotePitch getPitch();
+
+    /**
+     * Returns the value (duration type) of this note.
+     *
+     * @return The value of this note.
+     */
+    NoteValue getValue();
+
+    /**
      * Gives the frequency of this note, as a frequency in Hertz (Hz).
      *
      * @return The frequency of this note.
