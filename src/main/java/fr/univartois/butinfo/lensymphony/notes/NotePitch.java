@@ -52,7 +52,7 @@ public final class NotePitch {
     /**
      * The pitch class of the note (C, D, E, etc.).
      */
-    private PitchClass pitchClass;
+    public PitchClass pitchClass;
 
     /**
      * The octave of the note (0 to 8).
