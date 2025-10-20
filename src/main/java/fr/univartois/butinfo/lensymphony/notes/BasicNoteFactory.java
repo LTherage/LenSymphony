@@ -70,7 +70,7 @@ public final class BasicNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createRest(NoteValue value) {
-        return new Silence(value);
+        return new SilenceImpl(value);
     }
 
     /**
@@ -78,7 +78,10 @@ public final class BasicNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createNote(NotePitch pitch, NoteValue value) {
-        return new SimpleNote(pitch, value);
+        if (pitch == null || value == null)
+            throw new IllegalArgumentException("Pitch and value must not be null");
+
+        return new NoteImpl(pitch, value, 0.8);
     }
 
     /**
