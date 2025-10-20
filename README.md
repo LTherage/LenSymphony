@@ -72,6 +72,34 @@ interface Note {
     + {abstract} getDuration(tempo: int): int
 }
 
+class NoteImpl implements Note {
+    - pitch: NotePitch
+    - value: NoteValue
+    - volume: double
+
+    + NoteImpl(pitch: NotePitch, value: NoteValue, volume: double)
+    + getPitch(): NotePitch
+    + getValue(): NoteValue
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+    + getVolume(): double
+}
+
+class SilenceImpl implements Note {
+    - value: NoteValue
+
+    + SilenceImpl(value: NoteValue)
+    + getPitch(): NotePitch
+    + getValue(): NoteValue
+    + getFrequency(): double
+    + getDuration(tempo: int): int
+}
+
+NoteImpl o-- NotePitch
+NoteImpl o-- NoteValue
+SilenceImpl o-- NoteValue
+NotePitch o-- PitchClass
+
 interface AbstractNoteFactory {
     + {abstract} createRest(value: NoteValue): Note
     + {abstract} createNote(pitch: NotePitch, value: NoteValue): Note
@@ -83,6 +111,22 @@ interface AbstractNoteFactory {
 
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
+
+class BasicNoteFactory implements AbstractNoteFactory {
+    - {static} instance: BasicNoteFactory
+    - BasicNoteFactory()
+    + {static} getInstance(): BasicNoteFactory
+    + createRest(value: NoteValue): Note
+    + createNote(pitch: NotePitch, value: NoteValue): Note
+    + createDottedNote(note: Note): Note
+    + createFermataOn(note: Note): Note
+    + createTiedNotes(notes: List<Note>): Note
+}
+
+
+AbstractNoteFactory <|.. BasicNoteFactory
+BasicNoteFactory --> NoteImpl : << creates >>
+BasicNoteFactory --> SilenceImpl : << creates >>
 
 ' ------- '
 ' Parsing '
@@ -105,6 +149,12 @@ interface NoteSynthesizer {
     + {static} SAMPLE_RATE: int
     + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
 }
+
+class BasicNoteSynthesizer implements NoteSynthesizer {
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+NoteSynthesizer <|.. BasicNoteSynthesizer
 
 interface MusicSynthesizer {
     + {abstract} synthesize(): void
@@ -155,38 +205,38 @@ LenSymphony --> NoteSynthesizer : << uses >>
 
 ## Feature list
 
-| Features                                               | Design Pattern(s) (?)       | Author(s) |
-|--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |           |
-| Representation of a note/silence value                 |                             |           |
-| Representation of a musical note                       |                             |           |
-| Representation of a silence                            |                             |           |
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
-| Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
-| Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |           |
-| Addition of harmonics to the sound of a note           |                             |           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
-| Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Features                                               | Design Pattern(s)                                                                 | Author(s) |
+|--------------------------------------------------------|-----------------------------------------------------------------------------------|-----------|
+| Representation of a note's pitch (name + octave)       | Value Object, Flyweight                                                           | Ludovic   |
+| Representation of a note/silence value                 | Enum, Value Object                                                                | Ludovic   |
+| Representation of a musical note                       | Interface + Concrete Implementation, Composite                                     | Ludovic   |
+| Representation of a silence                            | Concrete Product (implementation of Note)                                         | Ludovic   |
+| Representation of a point on a note                    | Decorator (e.g., DottedNote decorates Note)                                       | Samuel    |
+| Representation of a tie between notes                  | Composite (TiedNotes combining multiple Note objects)                             | Samuel    |
+| Representation of a staff                              | Composite (aggregation of Note and Silence objects)                                | Samuel    |
+| Traversal of notes/silences in a staff                 | Iterator                                                                          | Samuel    |
+| Representation of a musical piece                      | Composite (multiple Staffs)                                                       | Flavio    |
+| Creation of musical elements (notes, silences)         | Abstract Factory, Factory Method                                                  | Ludovic   |
+| Generation of the "pure" sound for a note              | Strategy (NoteSynthesizer implementations)                                        |  Flavio         |
+| Addition of harmonics to the sound of a note           | Decorator (layered sound enhancement)                                             |  Flavio         |
+| Application of an ADSR envelope to the sound of a note | Decorator or Strategy (applied to synthesizer output)                             |           |
+| Application of a vibrato to the sound of a note        | Decorator (signal modulation)                                                     |   Flavio        |
+| Addition of random noise to the sound of a note        | Decorator (noise layer)                                                           |           |
+| Synthesis of the bass drum sound                       | Strategy, Concrete Synthesizer                                                    |           |
+| Synthesis of the snare drum sound                      | Strategy, Concrete Synthesizer                                                    |           |
+| Synthesis of the cymbal sound                          | Strategy, Concrete Synthesizer                                                    |           |
+| Synthesis of the triangle sound                        | Strategy, Concrete Synthesizer                                                    |           |
+| Synthesis of the timpani sound                         | Strategy, Concrete Synthesizer                                                    |           |
+| Synthesis of the xylophone sound                       | Strategy, Concrete Synthesizer                                                    |           |
+| Definition of virtual instruments                      | Strategy, Factory (each instrument defines its own synthesis method)              |           |
+| Synthesis of the ensemble piece sound                  | Composite, Facade (SimpleMusicSynthesizer coordinating multiple parts)            |           |
+| Command line management                                | Facade, Command                                                                   |           |
 
 ## Team
 
 This project has been developed by:
 
-- Your Name Here
-- Your Name Here
-- Your Name Here
-- Your Name Here
+- Ludovic Thérage
+- Flavio Capello
+- Samuel Bonnet
+
