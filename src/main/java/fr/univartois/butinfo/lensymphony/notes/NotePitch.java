@@ -176,4 +176,8 @@ public final class NotePitch {
         return frequency;
     }
 
+    public int getOctave() {
+        return octave;
+    }
+
 }
