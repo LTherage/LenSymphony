@@ -34,7 +34,7 @@ package fr.univartois.butinfo.lensymphony.notes;
 public interface Note {
 
     /**
-     * Returns the pitch of this note.
+     * Returns the pitch of the note.
      *
      * @return The pitch of the note, or null if this is a silence.
      */
