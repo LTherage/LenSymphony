@@ -57,13 +57,11 @@ public final class LenSymphony {
      */
     private static AbstractNoteFactory noteFactory = BasicNoteFactory.getInstance();
 
-
     /**
      * The note synthesizer used to synthesize notes.
      * TODO: You have to set it with your own implementation.
      */
     private static NoteSynthesizer noteSynthesizer = new SimpleNoteSynthesizer(0);
-
 
     /**
      * Disables instantiation.
@@ -106,9 +104,9 @@ public final class LenSymphony {
 
         // Synthesizing and playing the music.
         // TODO: Use the musical score instead of the parsed data directly.
-        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(handler.getTempo(), handler.getNotes(), noteSynthesizer);
-        musicSynthetizer.synthesize();
-        musicSynthetizer.play();
+        MusicSynthesizer synthesizer = new SimpleMusicSynthesizer(piece.getTempo(), staff.getNotes(), noteSynthesizer);
+        synthesizer.synthesize();
+        synthesizer.play();
     }
 
 
