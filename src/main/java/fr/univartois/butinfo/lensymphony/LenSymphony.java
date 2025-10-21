@@ -1,119 +1,69 @@
-/**
- * LenSymphony - A simple music synthesizer library developed in Lens, France.
- * Copyright (c) 2025 Romain Wallon - Université d'Artois.
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to
- * deal in the Software without restriction, including without limitation the
- * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
- * sell copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in
- * all copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
- * IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
- * DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
- * OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
- * USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
-
-
 package fr.univartois.butinfo.lensymphony;
 
-
 import java.io.File;
-
+import java.util.List;
+import java.util.Map;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
-
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
-import fr.univartois.butinfo.lensymphony.notes.*;
+import fr.univartois.butinfo.lensymphony.notes.Instrument;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.BasicNoteFactory;
 import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
-
 /**
- * The LenSymphony class provides a simple application to synthesize and play music from a
- * MusicXML file.
- * This file must be provided as a command line argument to the application.
- *
- * @author Romain Wallon
- *
- * @version 0.1.0
+ * LenSymphony - Application simple pour synthétiser et jouer de la musique depuis
+ * un fichier MusicXML.
  */
 public final class LenSymphony {
 
-
-    /**
-     * The note factory used to create notes.
-     * TODO: You have to set it with your own implementation.
-     */
+    /** Factory pour créer les notes */
     private static AbstractNoteFactory noteFactory = BasicNoteFactory.getInstance();
 
-    /**
-     * The note synthesizer used to synthesize notes.
-     * TODO: You have to set it with your own implementation.
-     */
-    private static NoteSynthesizer noteSynthesizer = new SimpleNoteSynthesizer(0);
+    /** Synthétiseur de notes */
 
-    /**
-     * Disables instantiation.
-     */
     private LenSymphony() {
-        throw new AssertionError("No LenSymphony instances for you!");
+        throw new AssertionError("No LenSymphony instances!");
     }
 
-
-    /**
-     * The main method of the application.
-     *
-     * @param args The command line arguments, which must contain exactly the path to the
-     *        MusicXML file to play.
-     *
-     * @throws Exception If any error occurs.
-     */
     public static void main(String[] args) throws Exception {
         if (args.length != 1) {
-            // The command line is invalid.
-            throw new IllegalArgumentException("MusicXML file is required as single argument");
+            throw new IllegalArgumentException("Un fichier MusicXML est requis comme argument unique.");
         }
 
-
-        // Creating the SAX parser.
+        // Création du parser SAX
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
 
-
-        // Parsing the MusicXML file.
+        // Parsing du fichier MusicXML
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
+        CompositeMusicSynthesizer compositeSynthesizer = new CompositeMusicSynthesizer();
 
-        // Creating a musical score from the parsed data.
-        // TODO: Instantiate your representation of a musical score here.
-        Piece piece = new Piece(handler.getTempo());
-        Staff staff = new Staff(Instrument.PIANO);
-        for (Note note : handler.getNotes()) {
-            if (note == null) continue;
-            staff.addNote(note);
+        // Récupération des notes
+
+        Map<String, List<Note>> parts = handler.getParts();
+        System.out.println("=== CHARGEMENT DU FICHIER ===");
+        System.out.println("Tempo: " + handler.getTempo() + " BPM");
+        System.out.println("Nombre de parties: " + parts.size());
+
+        for (Map.Entry<String, List<Note>> partEntry : parts.entrySet()) {
+            String partId = partEntry.getKey();
+            List<Note> partNotes = partEntry.getValue();
+            System.out.println(" - Partie '" + partId + "': " + partNotes.size() + " notes");
+
+            NoteSynthesizer noteSynthesizer = Instrument.HARMONIC_PIANO.getSynthesizer();
+            MusicSynthesizer partSynthesizer = new SimpleMusicSynthesizer(handler.getTempo(), partNotes, noteSynthesizer);
+            compositeSynthesizer.addSynthesizer(partSynthesizer);
         }
-        piece.addStaff(staff);
 
-
-
-
-        // Synthesizing and playing the music.
-        // TODO: Use the musical score instead of the parsed data directly.
-        MusicSynthesizer synthesizer = new SimpleMusicSynthesizer(piece.getTempo(), staff, noteSynthesizer);
-        synthesizer.synthesize();
-        synthesizer.play();
+        System.out.println("=== SYNTHÉTISATION ===");
+        compositeSynthesizer.synthesize();
+        System.out.println("=== LECTURE ===");
+        compositeSynthesizer.play();
     }
-
-
-
 }

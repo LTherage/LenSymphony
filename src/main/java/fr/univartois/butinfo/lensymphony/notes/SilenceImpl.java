@@ -16,6 +16,28 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public class SilenceImpl implements Note {
 
+    private double startTime = 0.0;
+
+    @Override
+    public void setStartTime(double seconds) {
+        this.startTime = seconds;
+    }
+
+    @Override
+    public double getStartTime(int tempo) {
+        return startTime;
+    }
+
+    /**
+     * Whether this note has a fermata (extended duration).
+     */
+    private boolean fermata = false;
+
+    /**
+     * The number of harmonics to apply (0 = none).
+     */
+    private int numHarmonics = 0;
+
     /**
      * The rhythmic value of this silence.
      */
@@ -50,6 +72,26 @@ public class SilenceImpl implements Note {
     @Override
     public int getDuration(int tempo) {
         return value.duration(tempo);
+    }
+
+    @Override
+    public void setFermata(boolean fermata) {
+        this.fermata = fermata;
+    }
+
+    @Override
+    public boolean hasFermata() {
+        return fermata;
+    }
+
+    @Override
+    public void setNumHarmonics(int n) {
+        this.numHarmonics = Math.max(0, n);
+    }
+
+    @Override
+    public int getNumHarmonics() {
+        return numHarmonics;
     }
 
     @Override

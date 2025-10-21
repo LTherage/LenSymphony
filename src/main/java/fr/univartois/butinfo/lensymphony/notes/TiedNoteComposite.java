@@ -4,6 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TiedNoteComposite implements Note {
+
+    private double startTime = 0.0;
+
+    @Override
+    public void setStartTime(double seconds) {
+        this.startTime = seconds;
+    }
+
+    @Override
+    public double getStartTime(int tempo) {
+        return startTime;
+    }
+
+
     /**
      * The list of tied notes composing this composite.
      */
@@ -26,6 +40,22 @@ public class TiedNoteComposite implements Note {
      *
      * @return The pitch of the first note, or null if the list is empty.
      */
+
+    public void setFermata(boolean fermata){
+
+    };
+
+    public boolean hasFermata(){
+        return false;
+    };
+
+    public void setNumHarmonics(int n){
+
+    };
+
+    public int getNumHarmonics(){
+        return 0;
+    };
 
     @Override
     public NotePitch getPitch() {

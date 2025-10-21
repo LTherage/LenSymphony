@@ -16,6 +16,18 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public class NoteImpl implements Note {
 
+    private double startTime = 0.0;
+
+    @Override
+    public void setStartTime(double seconds) {
+        this.startTime = seconds;
+    }
+
+    @Override
+    public double getStartTime(int tempo) {
+        return startTime;
+    }
+
     /**
      * The pitch of this note.
      */
@@ -30,6 +42,16 @@ public class NoteImpl implements Note {
      * The playback volume of this note (0.0 to 1.0).
      */
     private final double volume;
+
+    /**
+     * Whether this note has a fermata (extended duration).
+     */
+    private boolean fermata = false;
+
+    /**
+     * The number of harmonics to apply (0 = none).
+     */
+    private int numHarmonics = 0;
 
     /**
      * Creates a new musical note.
@@ -67,6 +89,26 @@ public class NoteImpl implements Note {
     @Override
     public int getDuration(int tempo) {
         return value.duration(tempo);
+    }
+
+    @Override
+    public void setFermata(boolean fermata) {
+        this.fermata = fermata;
+    }
+
+    @Override
+    public boolean hasFermata() {
+        return fermata;
+    }
+
+    @Override
+    public void setNumHarmonics(int n) {
+        this.numHarmonics = Math.max(0, n);
+    }
+
+    @Override
+    public int getNumHarmonics() {
+        return numHarmonics;
     }
 
     /**
