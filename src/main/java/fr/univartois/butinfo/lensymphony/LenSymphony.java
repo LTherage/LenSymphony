@@ -21,18 +21,23 @@
  * USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+
 package fr.univartois.butinfo.lensymphony;
 
+
 import java.io.File;
+
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
+
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
-import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
+import fr.univartois.butinfo.lensymphony.notes.BasicNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.synthesizer.*;
+
 
 /**
  * The LenSymphony class provides a simple application to synthesize and play music from a
@@ -45,17 +50,20 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
  */
 public final class LenSymphony {
 
+
     /**
      * The note factory used to create notes.
      * TODO: You have to set it with your own implementation.
      */
-    private static AbstractNoteFactory noteFactory = null;
+    private static AbstractNoteFactory noteFactory = BasicNoteFactory.getInstance();
+
 
     /**
      * The note synthesizer used to synthesize notes.
      * TODO: You have to set it with your own implementation.
      */
-    private static NoteSynthesizer noteSynthesizer = null;
+    private static NoteSynthesizer noteSynthesizer = new SimpleNoteSynthesizer(0);
+
 
     /**
      * Disables instantiation.
@@ -63,6 +71,7 @@ public final class LenSymphony {
     private LenSymphony() {
         throw new AssertionError("No LenSymphony instances for you!");
     }
+
 
     /**
      * The main method of the application.
@@ -78,16 +87,22 @@ public final class LenSymphony {
             throw new IllegalArgumentException("MusicXML file is required as single argument");
         }
 
+
         // Creating the SAX parser.
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
+
 
         // Parsing the MusicXML file.
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
+
         // Creating a musical score from the parsed data.
         // TODO: Instantiate your representation of a musical score here.
+        Iterable<Note> notes = handler.getNotes();
+        int tempo = handler.getTempo();
+
 
         // Synthesizing and playing the music.
         // TODO: Use the musical score instead of the parsed data directly.
@@ -95,5 +110,6 @@ public final class LenSymphony {
         musicSynthetizer.synthesize();
         musicSynthetizer.play();
     }
+
 
 }

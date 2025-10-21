@@ -21,11 +21,16 @@
  * USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
+
+import java.util.ArrayList;
 import java.util.Arrays;
 
+
 import fr.univartois.butinfo.lensymphony.notes.Note;
+
 
 /**
  * The SimpleMusicSynthesizer allows to synthesize a sequence of notes into an audio
@@ -38,30 +43,36 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  */
 public final class SimpleMusicSynthesizer implements MusicSynthesizer {
 
+
     /**
      * The default volume level for the notes.
      */
     private static final double DEFAULT_VOLUME = 0.5;
+
 
     /**
      * The tempo of the music in beats per minute (BPM).
      */
     private int tempo;
 
+
     /**
      * The sequence of notes to play in the audio stream.
      */
     private Iterable<Note> notes;
 
+
     /**
      * The note synthesizer used to generate the audio samples for each note.
      */
-    private NoteSynthesizer synthesizer;
+    private final NoteSynthesizer synthesizer;
+
 
     /**
      * The synthesized audio samples as a double array.
      */
     private double[] samples;
+
 
     /**
      * Creates a new MusicSynthesizer.
@@ -77,6 +88,15 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
         this.samples = new double[0];
     }
 
+
+    public SimpleMusicSynthesizer(int tempo, NoteSynthesizer synthesizer) {
+        this.tempo = tempo;
+        this.notes = new ArrayList<>();
+        this.synthesizer = synthesizer;
+        this.samples = new double[0];
+    }
+
+
     /*
      * (non-Javadoc)
      *
@@ -88,12 +108,14 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
             // Synthesizing the sound samples for this note.
             double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
 
+
             // Appending the samples to the overall audio stream.
             int previousLength = samples.length;
             samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
             System.arraycopy(noteSamples, 0, samples, previousLength, noteSamples.length);
         }
     }
+
 
     /*
      * (non-Javadoc)
@@ -104,5 +126,11 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     public double[] getSamples() {
         return samples;
     }
+
+
+    public NoteSynthesizer getSynthesizer() {
+        return synthesizer;
+    }
+
 
 }
