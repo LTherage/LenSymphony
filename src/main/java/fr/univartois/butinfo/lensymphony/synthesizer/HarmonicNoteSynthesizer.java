@@ -7,10 +7,10 @@ import java.util.Arrays;
 /**
  * A NoteSynthesizer decorator that adds harmonics to the base sound.
  * Each harmonic is a sinusoidal component at a multiple of the base frequency.
- *
+ * <p>
  * Formula:
- *   s(t) = (1/n) * Σ_{i=1..n} sin(2π * i * f * t) / √i
- *
+ * s(t) = (1/n) * Σ_{i=1..n} sin(2π * i * f * t) / √i
+ * <p>
  * The result is a richer sound similar to real instruments.
  *
  * @author ...
@@ -48,7 +48,6 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
     public double[] synthesize(Note note, int tempo, double volume) {
         double[] baseSamples = baseSynthesizer.synthesize(note, tempo, volume);
 
-        // Si pas d'harmoniques supplémentaires ou si c'est un silence (pas de pitch), on retourne le son de base
         if (numHarmonics <= 1 || note.getPitch() == null) {
             return baseSamples;
         }
@@ -60,14 +59,13 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
 
         for (int i = 2; i <= numHarmonics; i++) {
             double harmonicFreq = fundamentalFreq * i;
-            double amplitude = volume / (numHarmonics - 1) * (1.0 / Math.sqrt(i));
+            double amplitude = volume / numHarmonics * (1.0 / Math.sqrt(i));
 
             for (int t = 0; t < sampleCount; t++) {
-                double time = t / SAMPLE_RATE;
+                double time = (double) t / SAMPLE_RATE;
                 result[t] += amplitude * Math.sin(2 * Math.PI * harmonicFreq * time);
             }
         }
-
         return result;
     }
 }
