@@ -16,6 +16,18 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public class NoteImpl implements Note {
 
+    private double startTime = 0.0;
+
+    @Override
+    public void setStartTime(double seconds) {
+        this.startTime = seconds;
+    }
+
+    @Override
+    public double getStartTime(int tempo) {
+        return startTime;
+    }
+
     /**
      * The pitch of this note.
      */

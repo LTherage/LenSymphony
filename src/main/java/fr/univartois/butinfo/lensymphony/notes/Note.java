@@ -33,6 +33,10 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public interface Note {
 
+    void setStartTime(double seconds);
+
+    double getStartTime(int tempo);
+
     void setFermata(boolean fermata);
 
     boolean hasFermata();
