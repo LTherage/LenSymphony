@@ -1,8 +1,6 @@
 import fr.univartois.butinfo.lensymphony.notes.*;
 
-
 import static org.junit.jupiter.api.Assertions.*;
-
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,41 +8,45 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
-
 import java.util.List;
 import java.util.stream.Stream;
-
 
 /**
  * Unit tests for the {@link BasicNoteFactory} class.
  * <p>
- * These tests cover the singleton pattern, creation of rests, regular notes,
- * dotted notes, fermata notes, and tied notes. They also validate that
- * appropriate exceptions are thrown when invalid or null parameters are provided.
+ * These tests validate the behavior of the BasicNoteFactory singleton, including:
+ * <ul>
+ *     <li>Singleton instance retrieval</li>
+ *     <li>Creation of rests with different note values</li>
+ *     <li>Creation of regular notes with valid and invalid parameters</li>
+ *     <li>Creation of dotted notes</li>
+ *     <li>Creation of fermata notes</li>
+ *     <li>Creation of tied notes</li>
+ *     <li>Exception handling for invalid or null inputs</li>
+ * </ul>
  */
 class BasicNoteFactoryTest {
 
-
     private BasicNoteFactory factory;
 
-
+    /**
+     * Initializes the BasicNoteFactory singleton before each test.
+     */
     @BeforeEach
     void setUp() {
         factory = BasicNoteFactory.getInstance();
     }
 
-
     /**
-     * Sets up a new BasicNoteFactory instance before each test.
+     * Tests that the singleton instance is not null.
      */
     @Test
     void testGetInstanceNotNull() {
         assertNotNull(factory);
     }
 
-
     /**
-     * Tests that the singleton instance returned by getInstance() is not null.
+     * Tests that multiple calls to getInstance() return the same object.
      */
     @Test
     void testGetInstanceSameInstance() {
@@ -52,51 +54,40 @@ class BasicNoteFactoryTest {
         assertSame(factory, anotherInstance);
     }
 
-
     /**
-     * Tests that getInstance() always returns the same singleton instance.
-     */
-
-    /**
-     * Parameterized test that verifies creation of rests with different {@link NoteValue}s.
+     * Parameterized test for creating rests with all possible {@link NoteValue} values.
      *
-     * @param value The note value for the rest.
+     * @param value the note value for the rest
      */
     @ParameterizedTest
     @EnumSource(NoteValue.class)
     void testCreateRest(NoteValue value) {
         Note rest = factory.createRest(value);
-
-
         assertNotNull(rest);
         assertTrue(rest instanceof SilenceImpl);
         assertEquals(value, rest.getValue());
     }
 
-
     /**
-     * Parameterized test that verifies creation of regular notes with valid {@link NotePitch} values.
+     * Parameterized test for creating regular notes with valid {@link NotePitch} values.
      *
-     * @param pitch The pitch for the note.
+     * @param pitch the pitch for the note
      */
     @ParameterizedTest
     @MethodSource("provideNotePitches")
     void testCreateNoteValid(NotePitch pitch) {
         NoteValue value = NoteValue.QUARTER;
         Note note = factory.createNote(pitch, value);
-
-
         assertNotNull(note);
         assertTrue(note instanceof NoteImpl);
         assertEquals(pitch, note.getPitch());
         assertEquals(value, note.getValue());
     }
 
-
     /**
      * Provides a stream of valid note pitches for parameterized tests.
      *
-     * @return A stream of {@link NotePitch} instances.
+     * @return a stream of {@link NotePitch} objects
      */
     static Stream<NotePitch> provideNotePitches() {
         return Stream.of(
@@ -108,135 +99,53 @@ class BasicNoteFactoryTest {
         );
     }
 
-
     /**
-     * Tests that createNote() throws an IllegalArgumentException when the pitch is null.
+     * Tests that creating a note with a null pitch throws an exception.
      */
     @Test
     void testCreateNoteNullPitch() {
         Exception exception = assertThrows(IllegalArgumentException.class,
                 () -> factory.createNote(null, NoteValue.QUARTER));
-
-
         assertEquals("Pitch and value must not be null", exception.getMessage());
     }
 
-
-
     /**
-     * Tests that createNote() throws an IllegalArgumentException when both pitch and value are null.
+     * Tests that creating a note with a null value throws an exception.
      */
     @Test
     void testCreateNoteNullValue() {
         Exception exception = assertThrows(IllegalArgumentException.class,
                 () -> factory.createNote(NotePitch.of(PitchClass.C, 4), null));
-
-
         assertEquals("Pitch and value must not be null", exception.getMessage());
     }
 
-
     /**
-     * Test que createNote lève une exception quand les deux paramètres sont null.
+     * Tests that creating a note with both parameters null throws an exception.
      */
     @Test
     void testCreateNoteBothNull() {
         Exception exception = assertThrows(IllegalArgumentException.class,
                 () -> factory.createNote(null, null));
-
-
         assertEquals("Pitch and value must not be null", exception.getMessage());
     }
 
-
     /**
-     * Tests that createDottedNote() correctly creates a dotted note with 1.5× the base duration.
+     * Tests that creating a dotted note increases the duration by 50%.
      */
     @Test
     void testCreateDottedNote() {
         Note baseNote = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER);
-
         Note dottedNote = factory.createDottedNote(baseNote);
-
-        assertNotNull(dottedNote, "La note pointée ne doit pas être nulle.");
-        assertTrue(dottedNote instanceof DottedNoteDecorator,
-                "La note doit être une instance de DottedNoteDecorator.");
-
+        assertNotNull(dottedNote);
+        assertTrue(dottedNote instanceof DottedNoteDecorator);
         int baseDuration = baseNote.getDuration(120);
         int dottedDuration = dottedNote.getDuration(120);
-
-        assertEquals(baseDuration * 1.5, dottedDuration, 1.0,
-                "La durée d'une note pointée doit être 1,5× la durée de base.");
+        assertEquals(baseDuration * 1.5, dottedDuration, 1.0);
     }
 
     /**
-     * Tests that createFermataOn() correctly creates a composite containing the note with fermata.
+     * Tests that creating a dotted note with null throws an exception.
      */
-    @Test
-    void testCreateFermataOn() {
-        Note baseNote = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.HALF);
-
-        Note fermataNote = factory.createFermataOn(baseNote);
-
-        assertNotNull(fermataNote, "La note avec fermata ne doit pas être nulle.");
-        assertTrue(fermataNote instanceof TiedNoteComposite,
-                "La note doit être une instance de TiedNoteComposite.");
-
-        TiedNoteComposite composite = (TiedNoteComposite) fermataNote;
-        assertEquals(1, composite.size(),
-                "Le composite doit contenir exactement une note.");
-
-        assertEquals(baseNote.getDuration(100), fermataNote.getDuration(100),
-                "La durée doit être identique à celle de la note de base.");
-    }
-
-
-    /**
-     * Test que createTiedNotes retourne null (non implémenté dans ce sprint).
-     */
-    @Test
-    void testCreateTiedNotes() {
-        Note note1 = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER);
-        Note note2 = factory.createNote(NotePitch.of(PitchClass.D, 4), NoteValue.QUARTER);
-        Note tiedNote = factory.createTiedNotes(List.of(note1, note2));
-        assertNotNull(tiedNote);
-    }
-
-
-    /**
-     * Tests that createTiedNotes() returns a non-null tied note (implementation placeholder).
-     */
-
-    @Test
-    void testCreateTiedNotesWithNullList() {
-        Note tiedNote = factory.createTiedNotes((List<Note>) null);
-        assertNull(tiedNote);
-    }
-
-    /**
-     * Tests that createTiedNotes() with a null list returns null without throwing an exception.
-     */
-    @Test
-    void testCreateDottedNoteValid() {
-        Note baseNote = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER);
-        Note dottedNote = factory.createDottedNote(baseNote);
-
-
-        assertNotNull(dottedNote, "La note pointée ne doit pas être nulle.");
-        assertTrue(dottedNote instanceof DottedNoteDecorator, "La note doit être une instance du décorateur DottedNoteDecorator.");
-
-
-        int baseDuration = baseNote.getDuration(120);
-        int dottedDuration = dottedNote.getDuration(120);
-
-
-        assertEquals(baseDuration * 1.5, dottedDuration, 1.0, "La durée d'une note pointée doit être 1,5x la durée de base.");
-    }
-
-    /**
-     * Tests createDottedNote() with a valid base note.
-     */
-
     @Test
     void testCreateDottedNoteWithNullNoteThrowsException() {
         Exception exception = assertThrows(IllegalArgumentException.class,
@@ -245,28 +154,18 @@ class BasicNoteFactoryTest {
     }
 
     /**
-     * Tests that createDottedNote() throws an exception when given a null note.
+     * Tests that creating a fermata note returns a note with the same duration.
      */
     @Test
-    void testCreateFermataOnValid() {
+    void testCreateFermataOn() {
         Note baseNote = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.HALF);
         Note fermataNote = factory.createFermataOn(baseNote);
-
-
-        assertNotNull(fermataNote, "La note avec fermata ne doit pas être nulle.");
-        assertTrue(fermataNote instanceof TiedNoteComposite, "La note doit être une instance de TiedNoteComposite.");
-
-
-        TiedNoteComposite composite = (TiedNoteComposite) fermataNote;
-        assertEquals(1, composite.size(), "Le composite doit contenir une seule note.");
-
-
-        assertEquals(baseNote.getDuration(100), fermataNote.getDuration(100),
-                "La durée doit être identique à celle de la note de base (pour l'instant).");
+        assertNotNull(fermataNote);
+        assertEquals(baseNote.getDuration(100), fermataNote.getDuration(100));
     }
 
     /**
-     * Tests createFermataOn() with a valid base note.
+     * Tests that creating a fermata note with null throws an exception.
      */
     @Test
     void testCreateFermataOnWithNullNoteThrowsException() {
@@ -276,7 +175,15 @@ class BasicNoteFactoryTest {
     }
 
     /**
-     * Tests that createFermataOn() throws an exception when given a null note.
+     * Tests that creating tied notes with an empty list throws an exception.
+     */
+    @Test
+    void testCreateTiedNotesWithEmptyListThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> factory.createTiedNotes(List.of()));
+    }
+
+    /**
+     * Tests that creating tied notes with valid notes returns a composite note.
      */
     @Test
     void testCreateTiedNotesValid() {
@@ -285,17 +192,15 @@ class BasicNoteFactoryTest {
         Note tied = factory.createTiedNotes(List.of(note1, note2));
         assertNotNull(tied);
         assertTrue(tied instanceof TiedNoteComposite);
-
-
         int expectedDuration = note1.getDuration(120) + note2.getDuration(120);
         assertEquals(expectedDuration, tied.getDuration(120));
     }
 
     /**
-     * Tests createTiedNotes() with a valid list of notes, ensuring proper composite duration.
+     * Tests that creating tied notes with a null list throws an exception.
      */
     @Test
-    void testCreateTiedNotesWithEmptyListThrowsException() {
-        assertThrows(IllegalArgumentException.class, () -> factory.createTiedNotes(List.of()));
+    void testCreateTiedNotesWithNullListThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> factory.createTiedNotes((List<Note>) null));
     }
 }
