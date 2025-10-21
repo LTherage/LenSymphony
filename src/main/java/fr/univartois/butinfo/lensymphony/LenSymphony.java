@@ -33,9 +33,7 @@ import javax.xml.parsers.SAXParserFactory;
 
 
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
-import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.BasicNoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.*;
 import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
 
@@ -98,8 +96,15 @@ public final class LenSymphony {
 
         // Creating a musical score from the parsed data.
         // TODO: Instantiate your representation of a musical score here.
-        Iterable<Note> notes = handler.getNotes();
-        int tempo = handler.getTempo();
+        Piece piece = new Piece(handler.getTempo());
+        Staff staff = new Staff(Instrument.PIANO);
+        for (Note note : handler.getNotes()) {
+            if (note == null) continue;
+            staff.addNote(note);
+        }
+        piece.addStaff(staff);
+
+
 
 
         // Synthesizing and playing the music.
@@ -108,6 +113,7 @@ public final class LenSymphony {
         synthesizer.synthesize();
         synthesizer.play();
     }
+
 
 
 }
