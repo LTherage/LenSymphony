@@ -4,11 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * CompositeMusicSynthesizer permet de combiner plusieurs synthétiseurs en parallèle.
- * Il mélange les échantillons audio de chaque synthétiseur enfant en calculant leur moyenne.
- *
- * @author ...
- * @version 0.1.0
+ * CompositeMusicSynthesizer allows combining multiple {@link MusicSynthesizer} instances
+ * in parallel. It mixes the audio samples from each child synthesizer by calculating their average.
  */
 public final class CompositeMusicSynthesizer implements MusicSynthesizer {
 
@@ -17,23 +14,21 @@ public final class CompositeMusicSynthesizer implements MusicSynthesizer {
      */
     private final List<MusicSynthesizer> synthesizers;
 
-    /**
-     * Les échantillons audio synthétisés.
-     */
     private double[] samples;
 
     /**
-     * Crée un nouveau CompositeMusicSynthesizer avec une liste vide de synthétiseurs.
+     * Creates new CompositeMusicSynthesizer with an empty list of synthesizers.
      */
     public CompositeMusicSynthesizer() {
         this.synthesizers = new ArrayList<>();
         this.samples = new double[0];
     }
 
+
     /**
-     * Crée un nouveau CompositeMusicSynthesizer avec les synthétiseurs spécifiés.
+     * Creates a new CompositeMusicSynthesizer with the specified list of synthesizers.
      *
-     * @param synthesizers La liste des synthétiseurs à combiner.
+     * @param synthesizers The list of synthesizers to combine.
      */
     public CompositeMusicSynthesizer(List<MusicSynthesizer> synthesizers) {
         this.synthesizers = new ArrayList<>(synthesizers);
@@ -41,9 +36,9 @@ public final class CompositeMusicSynthesizer implements MusicSynthesizer {
     }
 
     /**
-     * Ajoute un synthétiseur à la composition.
+     * Adds a synthesizer to the composition.
      *
-     * @param synthesizer Le synthétiseur à ajouter.
+     * @param synthesizer The synthesizer to add.
      */
     public void addSynthesizer(MusicSynthesizer synthesizer) {
         if (synthesizer != null) {
@@ -52,9 +47,9 @@ public final class CompositeMusicSynthesizer implements MusicSynthesizer {
     }
 
     /**
-     * Retire un synthétiseur de la composition.
+     * Removes a synthesizer from the composition.
      *
-     * @param synthesizer Le synthétiseur à retirer.
+     * @param synthesizer The synthesizer to remove.
      */
     public void removeSynthesizer(MusicSynthesizer synthesizer) {
         synthesizers.remove(synthesizer);
@@ -62,7 +57,7 @@ public final class CompositeMusicSynthesizer implements MusicSynthesizer {
 
     /**
      * {@inheritDoc}
-     * Appelle la méthode synthesize() sur chaque synthétiseur enfant.
+     * Calls the synthesize() method on each child synthesizer and combines their samples.
      */
     @Override
     public void synthesize() {
@@ -76,7 +71,7 @@ public final class CompositeMusicSynthesizer implements MusicSynthesizer {
     }
 
     /**
-     * Combine les échantillons de tous les synthétiseurs enfants en calculant leur moyenne.
+     * Combines the audio samples of all child synthesizers by calculating their average.
      */
     private void combineSamples() {
         if (synthesizers.isEmpty()) {
@@ -128,24 +123,27 @@ public final class CompositeMusicSynthesizer implements MusicSynthesizer {
 
     /**
      * {@inheritDoc}
-     * Retourne les échantillons combinés de tous les synthétiseurs enfants.
+     * Returns the combined samples of all child synthesizers.
+     *
+     * @return A copy of the combined audio samples.
      */
     @Override
     public double[] getSamples() {
         return samples.clone(); // Retourne une copie pour éviter la modification externe
     }
 
+
     /**
-     * Retourne le nombre de synthétiseurs enfants.
+     * Returns the number of child synthesizers in the composition.
      *
-     * @return Le nombre de synthétiseurs enfants.
+     * @return The number of child synthesizers.
      */
     public int getSynthesizerCount() {
         return synthesizers.size();
     }
 
     /**
-     * Vide la liste des synthétiseurs enfants.
+     * Clears the list of child synthesizers and resets the samples.
      */
     public void clearSynthesizers() {
         synthesizers.clear();

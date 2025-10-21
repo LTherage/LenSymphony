@@ -3,8 +3,8 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * Un décorateur de NoteSynthesizer qui ajoute un "point d’orgue" (fermata)
- * à une note, en allongeant sa durée.
+ * A decorator for {@link NoteSynthesizer} that adds a "fermata" effect to a note,
+ * extending its duration beyond the original length.
  */
 public class FermataNoteSynthesizer implements NoteSynthesizer {
 
@@ -12,15 +12,23 @@ public class FermataNoteSynthesizer implements NoteSynthesizer {
     private final double extraDurationFactor;
 
     /**
-     * Crée un décorateur Fermata qui allonge la durée des notes.
+     * Creates a Fermata decorator that lengthens the duration of notes.
      *
-     * @param baseSynthesizer Le synthétiseur de base à décorer.
-     * @param extraDurationFactor Le facteur d’allongement (0.5 = +50% de durée).
+     * @param baseSynthesizer The base synthesizer to decorate.
+     * @param extraDurationFactor The duration extension factor (e.g., 0.5 = +50% duration).
      */
     public FermataNoteSynthesizer(NoteSynthesizer baseSynthesizer, double extraDurationFactor) {
         this.baseSynthesizer = baseSynthesizer;
         this.extraDurationFactor = extraDurationFactor;
     }
+    /**
+     * Synthesizes a note with an added fermata effect, producing audio samples with an extended duration.
+     *
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute.
+     * @param volume The playback volume.
+     * @return An array of audio samples representing the extended note.
+     */
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {

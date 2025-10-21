@@ -16,10 +16,11 @@ import java.util.stream.Stream;
 
 
 /**
- * Tests unitaires pour la classe BasicNoteFactory.
- *
- * @author ...
- * @version 0.1.0
+ * Unit tests for the {@link BasicNoteFactory} class.
+ * <p>
+ * These tests cover the singleton pattern, creation of rests, regular notes,
+ * dotted notes, fermata notes, and tied notes. They also validate that
+ * appropriate exceptions are thrown when invalid or null parameters are provided.
  */
 class BasicNoteFactoryTest {
 
@@ -34,7 +35,7 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test du pattern Singleton - l'instance ne doit pas être nulle.
+     * Sets up a new BasicNoteFactory instance before each test.
      */
     @Test
     void testGetInstanceNotNull() {
@@ -43,7 +44,7 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test du pattern Singleton - la même instance doit être retournée à chaque appel.
+     * Tests that the singleton instance returned by getInstance() is not null.
      */
     @Test
     void testGetInstanceSameInstance() {
@@ -53,7 +54,13 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test de création d'un silence avec différentes valeurs de note.
+     * Tests that getInstance() always returns the same singleton instance.
+     */
+
+    /**
+     * Parameterized test that verifies creation of rests with different {@link NoteValue}s.
+     *
+     * @param value The note value for the rest.
      */
     @ParameterizedTest
     @EnumSource(NoteValue.class)
@@ -68,7 +75,9 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test de création d'une note avec différents paramètres valides.
+     * Parameterized test that verifies creation of regular notes with valid {@link NotePitch} values.
+     *
+     * @param pitch The pitch for the note.
      */
     @ParameterizedTest
     @MethodSource("provideNotePitches")
@@ -85,7 +94,9 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Fournit quelques notes valides pour le test paramétré.
+     * Provides a stream of valid note pitches for parameterized tests.
+     *
+     * @return A stream of {@link NotePitch} instances.
      */
     static Stream<NotePitch> provideNotePitches() {
         return Stream.of(
@@ -99,7 +110,7 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test que createNote lève une exception quand le pitch est null.
+     * Tests that createNote() throws an IllegalArgumentException when the pitch is null.
      */
     @Test
     void testCreateNoteNullPitch() {
@@ -111,8 +122,9 @@ class BasicNoteFactoryTest {
     }
 
 
+
     /**
-     * Test que createNote lève une exception quand la valeur est null.
+     * Tests that createNote() throws an IllegalArgumentException when both pitch and value are null.
      */
     @Test
     void testCreateNoteNullValue() {
@@ -138,7 +150,7 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test que createDottedNote crée correctement une note pointée.
+     * Tests that createDottedNote() correctly creates a dotted note with 1.5× the base duration.
      */
     @Test
     void testCreateDottedNote() {
@@ -158,7 +170,7 @@ class BasicNoteFactoryTest {
     }
 
     /**
-     * Test que createFermataOn crée correctement un composite contenant la note.
+     * Tests that createFermataOn() correctly creates a composite containing the note with fermata.
      */
     @Test
     void testCreateFermataOn() {
@@ -192,15 +204,18 @@ class BasicNoteFactoryTest {
 
 
     /**
-     * Test que createTiedNotes avec une liste nulle ne provoque pas d'erreur.
+     * Tests that createTiedNotes() returns a non-null tied note (implementation placeholder).
      */
+
     @Test
     void testCreateTiedNotesWithNullList() {
         Note tiedNote = factory.createTiedNotes((List<Note>) null);
         assertNull(tiedNote);
     }
 
-
+    /**
+     * Tests that createTiedNotes() with a null list returns null without throwing an exception.
+     */
     @Test
     void testCreateDottedNoteValid() {
         Note baseNote = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER);
@@ -218,6 +233,9 @@ class BasicNoteFactoryTest {
         assertEquals(baseDuration * 1.5, dottedDuration, 1.0, "La durée d'une note pointée doit être 1,5x la durée de base.");
     }
 
+    /**
+     * Tests createDottedNote() with a valid base note.
+     */
 
     @Test
     void testCreateDottedNoteWithNullNoteThrowsException() {
@@ -226,7 +244,9 @@ class BasicNoteFactoryTest {
         assertEquals("Note must not be null", exception.getMessage());
     }
 
-
+    /**
+     * Tests that createDottedNote() throws an exception when given a null note.
+     */
     @Test
     void testCreateFermataOnValid() {
         Note baseNote = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.HALF);
@@ -245,7 +265,9 @@ class BasicNoteFactoryTest {
                 "La durée doit être identique à celle de la note de base (pour l'instant).");
     }
 
-
+    /**
+     * Tests createFermataOn() with a valid base note.
+     */
     @Test
     void testCreateFermataOnWithNullNoteThrowsException() {
         Exception exception = assertThrows(IllegalArgumentException.class,
@@ -253,7 +275,9 @@ class BasicNoteFactoryTest {
         assertEquals("Note must not be null", exception.getMessage());
     }
 
-
+    /**
+     * Tests that createFermataOn() throws an exception when given a null note.
+     */
     @Test
     void testCreateTiedNotesValid() {
         Note note1 = factory.createNote(NotePitch.of(PitchClass.C, 4), NoteValue.EIGHTH);
@@ -267,7 +291,9 @@ class BasicNoteFactoryTest {
         assertEquals(expectedDuration, tied.getDuration(120));
     }
 
-
+    /**
+     * Tests createTiedNotes() with a valid list of notes, ensuring proper composite duration.
+     */
     @Test
     void testCreateTiedNotesWithEmptyListThrowsException() {
         assertThrows(IllegalArgumentException.class, () -> factory.createTiedNotes(List.of()));

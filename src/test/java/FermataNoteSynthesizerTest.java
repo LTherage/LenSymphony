@@ -7,7 +7,12 @@ import fr.univartois.butinfo.lensymphony.notes.NoteValue;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+/**
+ * Unit tests for the {@link FermataNoteSynthesizer} class.
+ * <p>
+ * These tests verify that the fermata decorator correctly extends the duration
+ * of a note and sustains the last sample value for the extended portion.
+ */
 public class FermataNoteSynthesizerTest {
 
     @Test

@@ -3,6 +3,13 @@ import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleNoteSynthesizer;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+/**
+ * Unit tests for the {@link HarmonicNoteSynthesizer} class.
+ * <p>
+ * These tests verify that the harmonic synthesizer correctly adds harmonic overtones
+ * to a base note, handles rests properly, preserves the base sound when only a single
+ * harmonic is used, and ensures the amplitude of the resulting waveform remains within bounds.
+ */
 
 class HarmonicNoteSynthesizerTest {
 

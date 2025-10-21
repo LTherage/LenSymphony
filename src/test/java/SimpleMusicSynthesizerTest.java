@@ -13,6 +13,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Arrays;
 import java.util.List;
+/**
+ * Unit tests for the {@link SimpleMusicSynthesizer} class.
+ * <p>
+ * These tests verify that the synthesizer correctly processes a sequence
+ * of multiple notes, synthesizes them into a single audio sample array,
+ * and produces an array of the expected length.
+ */
 
 class SimpleMusicSynthesizerTest {
 

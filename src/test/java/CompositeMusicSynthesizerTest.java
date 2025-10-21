@@ -6,8 +6,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 /**
- * Tests simples pour la classe CompositeMusicSynthesizer.
+ * Simple unit tests for the {@link CompositeMusicSynthesizer} class.
+ * <p>
+ * These tests verify that the composite synthesizer correctly combines samples
+ * from multiple child synthesizers, handles different sample lengths,
+ * and returns an empty array when no synthesizers are present.
  */
+
 public class CompositeMusicSynthesizerTest {
 
 
