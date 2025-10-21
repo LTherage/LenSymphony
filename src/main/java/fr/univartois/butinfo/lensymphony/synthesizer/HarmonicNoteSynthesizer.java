@@ -2,6 +2,8 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
+import java.util.Arrays;
+
 /**
  * A NoteSynthesizer decorator that adds harmonics to the base sound.
  * Each harmonic is a sinusoidal component at a multiple of the base frequency.
@@ -51,28 +53,19 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
             return baseSamples;
         }
 
-        // Calcul de la durée et de la fréquence fondamentale
-        double durationSeconds = note.getDuration(tempo) / 1000.0;
+        int sampleCount = baseSamples.length;
         double fundamentalFreq = note.getFrequency();
 
-        int sampleCount = baseSamples.length;
-        double[] harmonicSamples = new double[sampleCount];
+        double[] result = Arrays.copyOf(baseSamples, sampleCount);
 
-        // Calcul des harmoniques (on commence à i=2 pour éviter la duplication du fondamental)
         for (int i = 2; i <= numHarmonics; i++) {
             double harmonicFreq = fundamentalFreq * i;
             double amplitude = volume / (numHarmonics - 1) * (1.0 / Math.sqrt(i));
 
             for (int t = 0; t < sampleCount; t++) {
                 double time = t / SAMPLE_RATE;
-                harmonicSamples[t] += amplitude * Math.sin(2 * Math.PI * harmonicFreq * time);
+                result[t] += amplitude * Math.sin(2 * Math.PI * harmonicFreq * time);
             }
-        }
-
-        // Combinaison du son de base et des harmoniques
-        double[] result = new double[sampleCount];
-        for (int i = 0; i < sampleCount; i++) {
-            result[i] = baseSamples[i] + harmonicSamples[i];
         }
 
         return result;

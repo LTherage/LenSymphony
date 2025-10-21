@@ -57,11 +57,10 @@ public class Piece implements Iterable<Staff> {
         this.tempo = tempo;
     }
 
-    /**
-     * Returns an iterator over the staves of the piece.
-     *
-     * @return An {@link Iterator} over {@link Staff} objects.
-     */
+    public List<Staff> getStaves() {
+        return staves;
+    }
+
     @Override
     public Iterator<Staff> iterator() {
         return staves.iterator();

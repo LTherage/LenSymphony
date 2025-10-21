@@ -1,5 +1,6 @@
 package fr.univartois.butinfo.lensymphony.notes;
 
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleNoteSynthesizer;
 
@@ -14,8 +15,9 @@ public enum Instrument {
     /**
      * The {@link NoteSynthesizer} associated with this instrument.
      */
+    PIANO(new SimpleNoteSynthesizer(0)),
 
-    PIANO(new SimpleNoteSynthesizer(0));
+    HARMONIC_PIANO(new HarmonicNoteSynthesizer(new SimpleNoteSynthesizer(5), 18));
 
     /**
      * Le synthétiseur associé à cet instrument.

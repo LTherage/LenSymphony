@@ -7,6 +7,35 @@ package fr.univartois.butinfo.lensymphony.notes;
  * Example: a dotted quarter note = quarter + eighth = 1.5 × base duration.
  */
 public class DottedNoteDecorator extends NoteDecorator {
+
+    private double startTime = 0.0;
+
+    @Override
+    public void setStartTime(double seconds) {
+        this.startTime = seconds;
+    }
+
+    @Override
+    public double getStartTime(int tempo) {
+        return startTime;
+    }
+
+
+    public void setFermata(boolean fermata){
+    };
+
+    public boolean hasFermata(){
+        return false;
+    };
+
+    public void setNumHarmonics(int n){
+
+    };
+
+    public int getNumHarmonics(){
+        return 0;
+    };
+
     /**
      * Creates a new dotted note that decorates an existing note.
      *
