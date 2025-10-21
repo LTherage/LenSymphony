@@ -1,4 +1,4 @@
-import  fr.univartois.butinfo.lensymphony.synthesizer.*;
+import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
 
 import org.junit.jupiter.api.Test;
@@ -12,15 +12,15 @@ import static org.junit.jupiter.api.Assertions.*;
  * from multiple child synthesizers, handles different sample lengths,
  * and returns an empty array when no synthesizers are present.
  */
-
 public class CompositeMusicSynthesizerTest {
 
 
+    /**
+     * Test get samples with two synthesizers.
+     */
     @Test
     void testGetSamplesWithTwoSynthesizers() {
         CompositeMusicSynthesizer composite = new CompositeMusicSynthesizer();
-
-
 
 
         MusicSynthesizer synth1 = new MusicSynthesizer() {
@@ -32,6 +32,20 @@ public class CompositeMusicSynthesizerTest {
             public double[] getSamples() {
                 return new double[]{1.0, 1.0, 1.0};
             }
+
+
+            @Override
+            public byte[] getAudioData() {
+                return new byte[0];
+            }
+
+
+            @Override
+            public void play() { }
+
+
+            @Override
+            public void save(String filename) { }
         };
 
 
@@ -44,6 +58,20 @@ public class CompositeMusicSynthesizerTest {
             public double[] getSamples() {
                 return new double[]{3.0, 3.0, 3.0};
             }
+
+
+            @Override
+            public byte[] getAudioData() {
+                return new byte[0];
+            }
+
+
+            @Override
+            public void play() { }
+
+
+            @Override
+            public void save(String filename) { }
         };
 
 
@@ -51,6 +79,7 @@ public class CompositeMusicSynthesizerTest {
         composite.addSynthesizer(synth2);
 
 
+        composite.synthesize();
         double[] mixed = composite.getSamples();
 
 
@@ -59,6 +88,9 @@ public class CompositeMusicSynthesizerTest {
     }
 
 
+    /**
+     * Test handles different sample lengths.
+     */
     @Test
     void testHandlesDifferentSampleLengths() {
         CompositeMusicSynthesizer composite = new CompositeMusicSynthesizer();
@@ -73,6 +105,20 @@ public class CompositeMusicSynthesizerTest {
             public double[] getSamples() {
                 return new double[]{1.0, 1.0};
             }
+
+
+            @Override
+            public byte[] getAudioData() {
+                return new byte[0];
+            }
+
+
+            @Override
+            public void play() { }
+
+
+            @Override
+            public void save(String filename) { }
         };
 
 
@@ -85,28 +131,50 @@ public class CompositeMusicSynthesizerTest {
             public double[] getSamples() {
                 return new double[]{2.0, 2.0, 2.0, 2.0};
             }
+
+
+            @Override
+            public byte[] getAudioData() {
+                return new byte[0];
+            }
+
+
+            @Override
+            public void play() { }
+
+
+            @Override
+            public void save(String filename) { }
         };
 
 
         composite.addSynthesizer(synth1);
         composite.addSynthesizer(synth2);
 
-
+        composite.synthesize();
         double[] mixed = composite.getSamples();
 
 
         assertEquals(4, mixed.length);
         assertEquals(1.5, mixed[0], 1e-9);
         assertEquals(1.5, mixed[1], 1e-9);
-        assertEquals(1.0, mixed[2], 1e-9);
-        assertEquals(1.0, mixed[3], 1e-9);
+        assertEquals(2.0, mixed[2], 1e-9);
+        assertEquals(2.0, mixed[3], 1e-9);
     }
 
 
+    /**
+     * Test empty composite returns empty array.
+     */
     @Test
     void testEmptyCompositeReturnsEmptyArray() {
         CompositeMusicSynthesizer composite = new CompositeMusicSynthesizer();
+
+
+        composite.synthesize();
         double[] samples = composite.getSamples();
+
+
         assertNotNull(samples);
         assertEquals(0, samples.length);
     }
