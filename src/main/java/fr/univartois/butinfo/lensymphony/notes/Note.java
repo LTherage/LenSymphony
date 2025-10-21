@@ -33,6 +33,14 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public interface Note {
 
+    void setFermata(boolean fermata);
+
+    boolean hasFermata();
+
+    void setNumHarmonics(int n);
+
+    int getNumHarmonics();
+
     /**
      * Returns the pitch of the note.
      *
