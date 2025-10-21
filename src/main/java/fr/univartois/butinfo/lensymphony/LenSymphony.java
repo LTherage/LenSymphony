@@ -21,16 +21,23 @@
  * USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+
 package fr.univartois.butinfo.lensymphony;
 
+
 import java.io.File;
+
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
+
 import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
-import fr.univartois.butinfo.lensymphony.notes.*;
+import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.BasicNoteFactory;
+import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.synthesizer.*;
+
 
 /**
  * The LenSymphony class provides a simple application to synthesize and play music from a
@@ -42,6 +49,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.*;
  * @version 0.1.0
  */
 public final class LenSymphony {
+
 
     /**
      * The note factory used to create notes.
@@ -62,6 +70,7 @@ public final class LenSymphony {
         throw new AssertionError("No LenSymphony instances for you!");
     }
 
+
     /**
      * The main method of the application.
      *
@@ -76,23 +85,21 @@ public final class LenSymphony {
             throw new IllegalArgumentException("MusicXML file is required as single argument");
         }
 
+
         // Creating the SAX parser.
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
+
 
         // Parsing the MusicXML file.
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
+
         // Creating a musical score from the parsed data.
         // TODO: Instantiate your representation of a musical score here.
-        Piece piece = new Piece(handler.getTempo());
-        Staff staff = new Staff(Instrument.PIANO);
-        for (Note note : handler.getNotes()) {
-            if (note == null) continue;
-            staff.addNote(note);
-        }
-        piece.addStaff(staff);
+        Iterable<Note> notes = handler.getNotes();
+        int tempo = handler.getTempo();
 
 
         // Synthesizing and playing the music.
@@ -101,5 +108,6 @@ public final class LenSymphony {
         synthesizer.synthesize();
         synthesizer.play();
     }
+
 
 }
