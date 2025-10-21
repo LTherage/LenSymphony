@@ -9,9 +9,9 @@ class HarmonicNoteSynthesizerTest {
     @Test
     void testHarmonicSynthesizerAddsHarmonics() {
         // Arrange
-        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer();
+        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer(5);
         HarmonicNoteSynthesizer harmonicSynthesizer = new HarmonicNoteSynthesizer(baseSynthesizer, 3);
-        Note note = new NoteImpl(NotePitch.C4, NoteValue.QUARTER, 0.8);
+        Note note = new NoteImpl(NotePitch.of(PitchClass.C,4), NoteValue.QUARTER, 0.8);
         int tempo = 120;
         double volume = 0.5;
 
@@ -35,7 +35,7 @@ class HarmonicNoteSynthesizerTest {
     @Test
     void testNoHarmonicsForRest() {
         // Arrange
-        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer();
+        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer(5);
         HarmonicNoteSynthesizer harmonicSynthesizer = new HarmonicNoteSynthesizer(baseSynthesizer, 5);
         Note rest = new SilenceImpl(NoteValue.QUARTER);
         int tempo = 120;
@@ -52,9 +52,9 @@ class HarmonicNoteSynthesizerTest {
     @Test
     void testSingleHarmonicReturnsBaseSound() {
         // Arrange
-        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer();
+        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer(5);
         HarmonicNoteSynthesizer harmonicSynthesizer = new HarmonicNoteSynthesizer(baseSynthesizer, 1);
-        Note note = new NoteImpl(NotePitch.C4, NoteValue.QUARTER, 0.8);
+        Note note = new NoteImpl(NotePitch.of(PitchClass.C,4), NoteValue.QUARTER, 0.8);
         int tempo = 120;
         double volume = 0.5;
 
@@ -69,9 +69,9 @@ class HarmonicNoteSynthesizerTest {
     @Test
     void testHarmonicAmplitudeDecreases() {
         // Arrange
-        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer();
+        SimpleNoteSynthesizer baseSynthesizer = new SimpleNoteSynthesizer(5);
         HarmonicNoteSynthesizer harmonicSynthesizer = new HarmonicNoteSynthesizer(baseSynthesizer, 4);
-        Note note = new NoteImpl(NotePitch.A4, NoteValue.WHOLE, 0.8); // Note longue pour bonne analyse
+        Note note = new NoteImpl(NotePitch.of(PitchClass.A,4), NoteValue.WHOLE, 0.8); // Note longue pour bonne analyse
         int tempo = 60;
         double volume = 1.0;
 
