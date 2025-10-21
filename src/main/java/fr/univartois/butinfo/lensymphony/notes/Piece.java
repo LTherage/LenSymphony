@@ -26,6 +26,10 @@ public class Piece implements Iterable<Staff> {
         this.tempo = tempo;
     }
 
+    public List<Staff> getStaves() {
+        return staves;
+    }
+
     @Override
     public Iterator<Staff> iterator() {
         return staves.iterator();

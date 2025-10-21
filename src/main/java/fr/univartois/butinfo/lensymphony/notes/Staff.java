@@ -16,6 +16,8 @@ import java.util.Objects;
  */
 public class Staff implements Iterable<Note> {
 
+    private double currentTime = 0.0; // en secondes
+
     /**
      * L'instrument associé à cette portée.
      */
