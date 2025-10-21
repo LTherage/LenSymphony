@@ -2,7 +2,13 @@ import fr.univartois.butinfo.lensymphony.notes.*;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Unit tests for the {@link NoteImpl} class.
+ * <p>
+ * These tests verify correct frequency calculation for standard pitches,
+ * correct duration calculation based on tempo and note value,
+ * enforcement of valid volume ranges, and proper string representation.
+ */
 class NoteImplTest {
 
     @Test

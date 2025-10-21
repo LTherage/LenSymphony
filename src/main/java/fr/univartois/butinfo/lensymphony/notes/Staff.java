@@ -6,13 +6,10 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Représente une portée musicale (Staff) contenant une séquence de notes
- * jouées par un instrument donné.
- *
- * Implémente Iterable<Note> pour permettre de parcourir les notes.
- *
- * @author ...
- * @version 0.1.0
+ * Represents a musical staff containing a sequence of {@link Note} objects
+ * played by a given {@link Instrument}.
+ * <p>
+ * Implements {@link Iterable} to allow iteration over the notes in the staff.
  */
 public class Staff implements Iterable<Note> {
 
@@ -29,9 +26,10 @@ public class Staff implements Iterable<Note> {
     private final List<Note> notes = new ArrayList<>();
 
     /**
-     * Crée une nouvelle portée pour un instrument donné.
+     * Creates a new staff for the specified instrument.
      *
-     * @param instrument L’instrument associé (ne peut pas être null).
+     * @param instrument The instrument associated with this staff (must not be null).
+     * @throws IllegalArgumentException if the instrument is null.
      */
     public Staff(Instrument instrument) {
         if (instrument == null)
@@ -40,9 +38,10 @@ public class Staff implements Iterable<Note> {
     }
 
     /**
-     * Ajoute une note à la portée.
+     * Adds a note to the staff.
      *
-     * @param note La note à ajouter (ne peut pas être null).
+     * @param note The {@link Note} to add (must not be null).
+     * @throws IllegalArgumentException if the note is null.
      */
     public void addNote(Note note) {
         if (note == null)
@@ -51,39 +50,59 @@ public class Staff implements Iterable<Note> {
     }
 
     /**
-     * Retourne l'instrument associé à la portée.
+     * Returns the instrument associated with this staff.
+     *
+     * @return The {@link Instrument} of this staff.
      */
     public Instrument getInstrument() {
         return instrument;
     }
 
     /**
-     * Retourne la liste (non modifiable) des notes.
+     * Returns an unmodifiable copy of the list of notes in the staff.
+     *
+     * @return A list of {@link Note} objects.
      */
     public List<Note> getNotes() {
         return List.copyOf(notes);
     }
 
     /**
-     * Retourne le nombre de notes contenues.
+     * Returns the number of notes contained in the staff.
+     *
+     * @return The number of notes.
      */
     public int size() {
         return notes.size();
     }
 
     /**
-     * Implémente l’itération sur les notes.
+     * Returns an iterator over the notes in the staff.
+     *
+     * @return An {@link Iterator} of {@link Note} objects.
      */
     @Override
     public Iterator<Note> iterator() {
         return notes.iterator();
     }
 
+    /**
+     * Returns a string representation of the staff, including the instrument
+     * and the number of notes.
+     *
+     * @return A string representation of the staff.
+     */
     @Override
     public String toString() {
         return "Staff[" + instrument + ", " + notes.size() + " notes]";
     }
 
+    /**
+     * Compares this staff to another object for equality.
+     *
+     * @param o The object to compare with.
+     * @return true if the other object is a Staff with the same instrument and notes.
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -92,6 +111,12 @@ public class Staff implements Iterable<Note> {
         return instrument == staff.instrument && Objects.equals(notes, staff.notes);
     }
 
+
+    /**
+     * Returns a hash code value for the staff.
+     *
+     * @return The hash code based on the instrument and notes.
+     */
     @Override
     public int hashCode() {
         return Objects.hash(instrument, notes);

@@ -3,10 +3,23 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * Implémentation basique d'un synthétiseur de notes utilisant des ondes sinusoïdales.
+ * Basic implementation of a {@link NoteSynthesizer} using sine waves
+ * to generate audio samples for musical notes.
  */
+
 public final class BasicNoteSynthesizer implements NoteSynthesizer {
 
+    /**
+     * Synthesizes a note by generating a sine wave corresponding to its frequency
+     * and duration, taking into account the specified tempo and volume.
+     *
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute.
+     * @param volume The playback volume (0.0 = silent, 1.0 = maximum).
+     * @return An array of audio samples representing the synthesized note.
+     * @throws IllegalArgumentException If the note is null, tempo is non-positive,
+     *                                  or volume is outside the range [0.0, 1.0].
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         // Validation des paramètres d'entrée
