@@ -3,20 +3,21 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * Classe abstraite de base pour les décorateurs de NoteSynthesizer.
- * Elle délègue l'appel à un synthétiseur décoré.
+ * Base abstract class for {@link NoteSynthesizer} decorators.
+ * It delegates calls to a decorated synthesizer.
  */
+
 public abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
 
     /**
-     * Le synthétiseur décoré.
+     * The decorated synthesizer.
      */
     protected final NoteSynthesizer decorated;
 
     /**
-     * Crée un nouveau décorateur de NoteSynthesizer.
+     * Creates a new {@code NoteSynthesizer} decorator.
      *
-     * @param decorated Le synthétiseur à décorer.
+     * @param decorated the synthesizer to decorate.
      */
     protected NoteSynthesizerDecorator(NoteSynthesizer decorated) {
         this.decorated = decorated;

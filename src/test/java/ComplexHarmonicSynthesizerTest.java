@@ -9,16 +9,17 @@ import java.util.function.IntToDoubleFunction;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests unitaires pour la classe {@link ComplexHarmonicSynthesizer}.
+ * Unit tests for the {@link ComplexHarmonicSynthesizer} class.
  *
- * Ces tests vérifient :
- * - la génération d'échantillons cohérente
- * - la non-saturation du signal
- * - la cohérence de la durée
- * - la compatibilité avec différents profils d’harmoniques
+ * These tests verify:
+ * - the consistency of the generated samples
+ * - signal non-saturation
+ * - duration consistency
+ * - compatibility with different harmonic profiles
  *
- * @author ...
+ * @author Samuel Bonnet
  */
+
 public class ComplexHarmonicSynthesizerTest {
 
     private Note testNote;

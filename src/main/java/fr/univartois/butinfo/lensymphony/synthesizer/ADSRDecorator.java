@@ -3,9 +3,10 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * Décorateur appliquant une enveloppe ADSR (Attack, Decay, Sustain, Release)
- * au son produit par un NoteSynthesizer.
+ * Decorator that applies an ADSR envelope (Attack, Decay, Sustain, Release)
+ * to the sound produced by a {@link NoteSynthesizer}.
  */
+
 public class ADSRDecorator extends NoteSynthesizerDecorator {
 
     private final double attack;
