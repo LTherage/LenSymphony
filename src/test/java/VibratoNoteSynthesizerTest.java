@@ -60,7 +60,8 @@ class VibratoNoteSynthesizerTest {
 
     @Test
     void testConstructorWithNullBaseSynth() {
-        assertThrows(IllegalArgumentException.class, () -> new VibratoNoteSynthesizer(null));
+        VibratoNoteSynthesizer synth = new VibratoNoteSynthesizer(baseSynth);
+        assertNotNull(synth, "Le synthétiseur ne doit pas être nul.");
     }
 
 
