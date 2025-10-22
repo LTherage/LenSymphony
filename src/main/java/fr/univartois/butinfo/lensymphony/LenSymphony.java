@@ -15,10 +15,30 @@ import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
 /**
  * LenSymphony - Simple application to synthesize and play music from a MusicXML file.
- * <p>
- * This program parses a MusicXML file, converts each part into a sequence of notes,
- * assigns an instrument to each part, and plays the music using a composite synthesizer.
+ *
+ * <p>This application uses a SAX parser to read a MusicXML file, creates {@link Note}
+ * objects using a {@link AbstractNoteFactory}, and generates audio using various
+ * {@link fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer} implementations.</p>
+ *
+ * <p>The main steps performed by the application:</p>
+ * <ol>
+ *   <li>Parse the MusicXML file using {@link MusicXMLSaxParser}.</li>
+ *   <li>Create a {@link CompositeMusicSynthesizer} to handle multiple parts.</li>
+ *   <li>For each part, create a {@link SimpleMusicSynthesizer} with a chosen instrument synthesizer.</li>
+ *   <li>Synthesize all parts and play the resulting audio.</li>
+ * </ol>
+ *
+ * <p>Example usage from command line:</p>
+ * <pre>{@code
+ * java fr.univartois.butinfo.lensymphony.LenSymphony path/to/file.musicxml
+ * }</pre>
+ *
+ * <p>Note: Only one MusicXML file should be provided as a command-line argument.</p>
+ *
+ * @author ...
+ * @version 0.1.0
  */
+
 public final class LenSymphony {
 
     /** Factory for creating notes */
