@@ -34,18 +34,21 @@ public class NoiseNoteSynthesizer implements NoteSynthesizer {
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] baseSamples = baseSynthesizer.synthesize(note, tempo, volume);
-        double[] result = new double[baseSamples.length];
+        // Récupère signal du synthétiseur decoré
+        double[] result = baseSynthesizer.synthesize(note, tempo, volume);
+        int sampleCount = result.length;
 
-        for (int i = 0; i < baseSamples.length; i++) {
-            double noise = (random.nextDouble() * 2.0 - 1.0) * noiseLevel;
-            result[i] = baseSamples[i] + noise;
+        // ajoute un bruit random sur / échantillon
+        for (int i = 0; i < sampleCount; i++) {
+            double noise = random.nextDouble(-noiseLevel,noiseLevel); // bruit entre -b et b
+            result[i] += noise;
         }
 
+        // Normalise si nécessaire
         double max = 0.0;
         for (double s : result) max = Math.max(max, Math.abs(s));
         if (max > 1.0) {
-            for (int i = 0; i < result.length; i++) result[i] /= max;
+            for (int i = 0; i < sampleCount; i++) result[i] /= max;
         }
 
         return result;
