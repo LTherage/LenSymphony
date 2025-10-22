@@ -22,19 +22,19 @@ public class DottedNoteDecorator extends NoteDecorator {
 
 
     public void setFermata(boolean fermata){
-    };
+    }
 
     public boolean hasFermata(){
         return false;
-    };
+    }
 
     public void setNumHarmonics(int n){
 
-    };
+    }
 
     public int getNumHarmonics(){
         return 0;
-    };
+    }
 
     /**
      * Creates a new dotted note that decorates an existing note.
