@@ -59,40 +59,94 @@ public class SilenceImpl implements Note {
         return null;
     }
 
+    /**
+     * Returns the rhythmic value of this rest.
+     *
+     * @return the NoteValue of the rest
+     */
+
     @Override
     public NoteValue getValue() {
         return value;
     }
+
+
+    /**
+     * Returns the frequency of this rest.
+     *
+     * @return 0.0 because a rest has no frequency
+     */
 
     @Override
     public double getFrequency() {
         return 0.0; // Silence has no frequency
     }
 
+    /**
+     * Returns the duration of this rest in milliseconds, based on the given tempo.
+     *
+     * @param tempo the tempo in beats per minute (BPM)
+     * @return the duration of the rest in milliseconds
+     */
+
     @Override
     public int getDuration(int tempo) {
         return value.duration(tempo);
     }
+
+
+    /**
+     * Sets whether this rest has a fermata.
+     *
+     * @param fermata true to apply a fermata, false otherwise
+     */
 
     @Override
     public void setFermata(boolean fermata) {
         this.fermata = fermata;
     }
 
+    /**
+     * Returns whether this rest has a fermata.
+     *
+     * @return true if the rest has a fermata, false otherwise
+     */
+
     @Override
     public boolean hasFermata() {
         return fermata;
     }
+
+    /**
+     * Sets the number of harmonics to apply to this rest.
+     * <p>
+     * Harmonicas have no audible effect on a rest.
+     * </p>
+     *
+     * @param n the number of harmonics (0 = none)
+     */
 
     @Override
     public void setNumHarmonics(int n) {
         this.numHarmonics = Math.max(0, n);
     }
 
+    /**
+     * Returns the number of harmonics applied to this rest.
+     *
+     * @return the number of harmonics
+     */
+
     @Override
     public int getNumHarmonics() {
         return numHarmonics;
     }
+
+    /**
+     * Returns a string representation of this rest.
+     *
+     * @return a string describing the rest and its rhythmic value
+     */
 
     @Override
     public String toString() {

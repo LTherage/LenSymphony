@@ -5,13 +5,25 @@ import java.util.List;
 
 public class TiedNoteComposite implements Note {
 
+    /**
+     * The start time of this composite in seconds.
+     */
     private double startTime = 0.0;
 
+    /**
+     * Sets the start time of this composite in seconds.
+     * @param seconds the start time in seconds
+     */
     @Override
     public void setStartTime(double seconds) {
         this.startTime = seconds;
     }
 
+    /**
+     * Returns the start time of this composite in seconds.
+     * @param tempo the tempo in beats per minute (BPM)
+     * @return
+     */
     @Override
     public double getStartTime(int tempo) {
         return startTime;

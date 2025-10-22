@@ -26,7 +26,9 @@ import java.util.stream.Stream;
  * </ul>
  */
 class BasicNoteFactoryTest {
-
+    /**
+     * The BasicNoteFactory singleton instance.
+     */
     private BasicNoteFactory factory;
 
     /**

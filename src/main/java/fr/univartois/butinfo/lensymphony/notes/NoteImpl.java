@@ -16,6 +16,10 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public class NoteImpl implements Note {
 
+    /**
+     * The start time of this note in seconds.
+     */
+
     private double startTime = 0.0;
 
     @Override
@@ -70,41 +74,91 @@ public class NoteImpl implements Note {
         this.value = value;
         this.volume = volume;
     }
+    /**
+     * Returns the pitch of this note.
+     *
+     * @return The pitch of the note
+     */
 
     @Override
     public NotePitch getPitch() {
         return pitch;
     }
 
+
+    /**
+     * Returns the rhythmic value of this note.
+     *
+     * @return The value of the note
+     */
+
     @Override
     public NoteValue getValue() {
         return value;
     }
+
+    /**
+     * Returns the frequency of this note in Hertz (Hz).
+     *
+     * @return The frequency of the note
+     */
 
     @Override
     public double getFrequency() {
         return pitch.frequency();
     }
 
+    /**
+     * Returns the duration of this note in milliseconds, based on the given tempo.
+     *
+     * @param tempo the tempo in beats per minute (BPM)
+     * @return the duration of the note in milliseconds
+     */
+
     @Override
     public int getDuration(int tempo) {
         return value.duration(tempo);
     }
+
+    /**
+     * Sets whether this note has a fermata (extended duration).
+     *
+     * @param fermata true to apply a fermata, false otherwise
+     */
 
     @Override
     public void setFermata(boolean fermata) {
         this.fermata = fermata;
     }
 
+    /**
+     * Returns whether this note has a fermata.
+     *
+     * @return true if the note has a fermata, false otherwise
+     */
+
     @Override
     public boolean hasFermata() {
         return fermata;
     }
 
+
+    /**
+     * Sets the number of harmonics to apply to this note.
+     *
+     * @param n the number of harmonics (0 = none)
+     */
+
     @Override
     public void setNumHarmonics(int n) {
         this.numHarmonics = Math.max(0, n);
     }
+
+    /**
+     * Returns the number of harmonics applied to this note.
+     *
+     * @return the number of harmonics
+     */
 
     @Override
     public int getNumHarmonics() {

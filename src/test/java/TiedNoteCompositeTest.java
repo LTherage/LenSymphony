@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class TiedNoteCompositeTest {
 
+    /**
+     * test that the composite duration is the sum of its tied notes' durations.
+     */
     @Test
     void testGetDurationShouldSumDurations() {
         Note n1 = new NoteImpl(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER, 0.7);
@@ -24,6 +27,9 @@ class TiedNoteCompositeTest {
                 "The composite duration should equal the sum of its tied notes.");
     }
 
+    /**
+     * test that the composite pitch and frequency are the same as the first note.
+     */
     @Test
     void testGetPitchAndFrequencyFromFirstNote() {
         Note n1 = new NoteImpl(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER, 0.9);
@@ -39,6 +45,9 @@ class TiedNoteCompositeTest {
                 "The composite should use the frequency of the first note.");
     }
 
+    /**
+     * test that the composite returns default values when empty.
+     */
     @Test
     void testEmptyCompositeReturnsDefaults() {
         TiedNoteComposite composite = new TiedNoteComposite();

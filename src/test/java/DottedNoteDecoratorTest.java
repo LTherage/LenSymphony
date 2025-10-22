@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class DottedNoteDecoratorTest {
 
+    /**
+     * test Duration
+     */
     @Test
     void testGetDurationAddsHalf() {
         Note baseNote = new NoteImpl(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER, 0.8);
@@ -18,6 +21,9 @@ class DottedNoteDecoratorTest {
                 "A dotted note should last 1.5× the base note's duration.");
     }
 
+    /**
+     * test Pitch and Frequency
+     */
     @Test
     void testDelegatesPitchAndFrequency() {
         Note baseNote = new NoteImpl(NotePitch.of(PitchClass.C, 5), NoteValue.HALF, 0.6);
@@ -31,6 +37,9 @@ class DottedNoteDecoratorTest {
                 "Value should be delegated to the decorated note.");
     }
 
+    /**
+     * test Multiple decorations
+     */
     @Test
     void testMultipleDottedDecorations() {
         Note baseNote = new NoteImpl(NotePitch.of(PitchClass.F, 4), NoteValue.EIGHTH, 0.9);

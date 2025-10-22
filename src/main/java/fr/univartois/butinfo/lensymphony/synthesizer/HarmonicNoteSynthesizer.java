@@ -44,6 +44,14 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
         this.numHarmonics = numHarmonics;
     }
 
+    /**
+     * Synthesizes a note with added harmonics.
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level for the note (0.0 to 1.0).
+     *
+     * @return
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double[] baseSamples = baseSynthesizer.synthesize(note, tempo, volume);

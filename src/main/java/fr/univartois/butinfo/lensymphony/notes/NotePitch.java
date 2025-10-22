@@ -176,6 +176,10 @@ public final class NotePitch {
         return frequency;
     }
 
+    /**
+     * Returns the octave of this note pitch.
+     * @return The octave of this note pitch.
+     */
     public int getOctave() {
         return octave;
     }
