@@ -15,6 +15,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 public class FermataNoteSynthesizerTest {
 
+    /**
+     * Tests that the fermata decorator correctly extends the duration of a note
+     */
     @Test
     void testFermataExtendsNoteDuration() {
         SimpleNoteSynthesizer baseSynth = new SimpleNoteSynthesizer(3);

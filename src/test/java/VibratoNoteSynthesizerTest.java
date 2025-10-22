@@ -24,14 +24,23 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class VibratoNoteSynthesizerTest {
 
-
+    /**
+     * baseSynthesizer used for testing.
+     */
     private NoteSynthesizer baseSynth;
+    /**
+     * Synthesizer with vibrato effect.
+     */
     private VibratoNoteSynthesizer vibratoSynth;
 
-
+    /**
+     * Fake note used for testing.
+     */
     private Note testNote;
 
-
+    /**
+     * Sets up the test environment.
+     */
     @BeforeEach
     void setUp() {
         // Synthétiseur de base factice (ne produit qu'une sinusoïde simple)
@@ -57,21 +66,27 @@ class VibratoNoteSynthesizerTest {
         testNote = new NoteImpl(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER, 0.8);
     }
 
-
+    /**
+     * test that the constructor handles null base synthesizer.
+     */
     @Test
     void testConstructorWithNullBaseSynth() {
         VibratoNoteSynthesizer synth = new VibratoNoteSynthesizer(baseSynth);
         assertNotNull(synth, "Le synthétiseur ne doit pas être nul.");
     }
 
-
+    /**
+     * test that the constructor handles custom parameters.
+     */
     @Test
     void testConstructorWithCustomParams() {
         VibratoNoteSynthesizer custom = new VibratoNoteSynthesizer(baseSynth, 0.02, 8.0);
         assertNotNull(custom);
     }
 
-
+    /**
+     * test that the synthesize method returns non-null samples.
+     */
     @Test
     void testSynthesizeNotNull() {
         double[] samples = vibratoSynth.synthesize(testNote, 120, 0.8);
@@ -79,7 +94,9 @@ class VibratoNoteSynthesizerTest {
         assertTrue(samples.length > 0, "Le tableau doit contenir des échantillons.");
     }
 
-
+    /**
+     * test that the vibrato effect modifies the original samples.
+     */
     @Test
     void testVibratoEffectChangesSamples() {
         double[] baseSamples = baseSynth.synthesize(testNote, 120, 0.8);
@@ -102,7 +119,9 @@ class VibratoNoteSynthesizerTest {
         assertTrue(differentFound, "Le vibrato doit modifier au moins certains échantillons.");
     }
 
-
+    /**
+     * test effect of vibrato depth and rate on the amplitude variation of the signal.
+     */
     @Test
     void testVibratoDepthAndRateEffect() {
         VibratoNoteSynthesizer softVibrato = new VibratoNoteSynthesizer(baseSynth, 0.005, 4.0);
@@ -121,7 +140,11 @@ class VibratoNoteSynthesizerTest {
         assertFalse(avgStrong > avgSoft, "Le vibrato plus profond doit créer une plus grande variation.");
     }
 
-
+    /**
+     * Average absolute value of an array.
+     * @param arr
+     * @return
+     */
     private double averageAbs(double[] arr) {
         double sum = 0;
         for (double v : arr) sum += Math.abs(v);

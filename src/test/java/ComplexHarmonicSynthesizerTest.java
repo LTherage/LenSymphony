@@ -21,10 +21,18 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 public class ComplexHarmonicSynthesizerTest {
-
+    /**
+     * The note used for testing.
+     */
     private Note testNote;
+    /**
+     * The note synthesizer used to synthesize notes.
+     */
     private NoteSynthesizer baseSynth;
 
+    /**
+     * Sets up the test environment.
+     */
     @BeforeEach
     void setUp() {
         var factory = BasicNoteFactory.getInstance();
@@ -32,6 +40,9 @@ public class ComplexHarmonicSynthesizerTest {
         baseSynth = new BasicNoteSynthesizer();
     }
 
+    /**
+     * test basic harmonics synthesis.
+     */
     @Test
     void testSynthesizeBasicHarmonics() {
         ComplexHarmonicSynthesizer synth = new ComplexHarmonicSynthesizer(
@@ -51,6 +62,9 @@ public class ComplexHarmonicSynthesizerTest {
         assertTrue(max <= 1.0, "Le signal ne doit pas saturer (max ≤ 1).");
     }
 
+    /**
+     * test inharmonic overtones synthesis.
+     */
     @Test
     void testInharmonicOvertones() {
         ComplexHarmonicSynthesizer synth = new ComplexHarmonicSynthesizer(
@@ -72,6 +86,9 @@ public class ComplexHarmonicSynthesizerTest {
         assertTrue(Math.abs(avg) < 0.2, "La moyenne du signal doit être proche de 0 (onde centrée).");
     }
 
+    /**
+     * test amplitude and frequency functions.
+     */
     @Test
     void testAmplitudeAndFrequencyFunctions() {
         IntToDoubleFunction harmonicFunc = i -> i * 1.1;
@@ -88,6 +105,9 @@ public class ComplexHarmonicSynthesizerTest {
                 "La durée synthétisée doit correspondre à la durée de la note.");
     }
 
+    /**
+     * test multiple harmonics without error.
+     */
     @Test
     void testMultipleHarmonicsNoError() {
         for (int n = 1; n <= 15; n++) {
@@ -102,6 +122,9 @@ public class ComplexHarmonicSynthesizerTest {
         }
     }
 
+    /**
+     * test signal within bounds.
+     */
     @Test
     void testSignalWithinBounds() {
         ComplexHarmonicSynthesizer synth = new ComplexHarmonicSynthesizer(

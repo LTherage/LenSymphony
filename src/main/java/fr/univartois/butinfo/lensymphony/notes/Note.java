@@ -47,15 +47,57 @@ public interface Note {
         return (int) Math.round(69 + 12 * Math.log(getFrequency() / 440.0) / Math.log(2));
     }
 
+    /**
+     * Sets the start time of this note in seconds.
+     *
+     * @param seconds the start time in seconds
+     */
+
     void setStartTime(double seconds);
+
+    /**
+     * Returns the start time of this note in seconds.
+     *
+     * @param tempo the tempo in beats per minute (BPM)
+     * @return the start time in seconds
+     */
 
     double getStartTime(int tempo);
 
+
+    /**
+     * Sets whether this note has a fermata.
+     * <p>
+     * A fermata prolongs the duration of the note.
+     * </p>
+     *
+     * @param fermata true if the note should have a fermata, false otherwise
+     */
+
     void setFermata(boolean fermata);
+
+    /**
+     * Returns whether this note has a fermata applied.
+     *
+     * @return true if the note has a fermata, false otherwise
+     */
 
     boolean hasFermata();
 
+
+    /**
+     * Sets the number of harmonics to apply to this note.
+     *
+     * @param n the number of harmonics
+     */
+
     void setNumHarmonics(int n);
+
+    /**
+     * Returns the number of harmonics applied to this note.
+     *
+     * @return the number of harmonics
+     */
 
     int getNumHarmonics();
 

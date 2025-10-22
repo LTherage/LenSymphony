@@ -23,6 +23,9 @@ import java.util.List;
 
 class SimpleMusicSynthesizerTest {
 
+    /**
+     * Tests that synthesize() correctly generates a sample array for a sequence of notes.
+     */
     @Test
     void testSynthesize_MultipleNotes() {
         NoteImpl note1 = new NoteImpl(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER, 0.8);

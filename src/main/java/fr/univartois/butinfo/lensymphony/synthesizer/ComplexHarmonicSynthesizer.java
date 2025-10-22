@@ -63,12 +63,30 @@ import java.util.function.IntToDoubleFunction;
  */
 
 public class ComplexHarmonicSynthesizer implements NoteSynthesizer {
-
+    /**
+     * The decorated synthesizer (base instrument).
+     */
     private final NoteSynthesizer baseSynthesizer;
+    /**
+     * The number of harmonics to add.
+     */
     private final int numHarmonics;
+    /**
+     * The harmonic function.
+     */
     private final IntToDoubleFunction harmonicFunction;
+    /**
+     * Creates an amplitude envelope function.
+     */
     private final BiFunction<Integer, Double, Double> amplitudeFunction;
 
+    /**
+     * Constructor for the {@code ComplexHarmonicSynthesizer} class.
+     * @param baseSynthesizer
+     * @param numHarmonics
+     * @param harmonicFunction
+     * @param amplitudeFunction
+     */
     public ComplexHarmonicSynthesizer(NoteSynthesizer baseSynthesizer, int numHarmonics, IntToDoubleFunction harmonicFunction, BiFunction<Integer, Double, Double> amplitudeFunction) {
         if (baseSynthesizer == null) {
             throw new IllegalArgumentException("Base synthesizer must not be null");
@@ -79,6 +97,14 @@ public class ComplexHarmonicSynthesizer implements NoteSynthesizer {
         this.amplitudeFunction = amplitudeFunction;
     }
 
+    /**
+     * Synthesizes a note with added harmonics.
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level for the note (0.0 to 1.0).
+     *
+     * @return
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         // collect signal du synthe de base

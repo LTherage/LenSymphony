@@ -8,29 +8,82 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public class DottedNoteDecorator extends NoteDecorator {
 
+
+    /**
+     * The start time of the note in seconds.
+     */
+
     private double startTime = 0.0;
+
+
+    /**
+     * Sets the start time of the note in seconds.
+     *
+     * @param seconds the start time in seconds
+     */
 
     @Override
     public void setStartTime(double seconds) {
         this.startTime = seconds;
     }
 
+    /**
+     * Returns the start time of the note in seconds.
+     *
+     * @param tempo the tempo in beats per minute (unused in this method)
+     * @return the start time in seconds
+     */
+
     @Override
     public double getStartTime(int tempo) {
         return startTime;
     }
 
+    /**
+     * Sets whether the note has a fermata.
+     * <p>
+     * This method is currently a placeholder and does not modify the note.
+     * </p>
+     *
+     * @param fermata true if the note should have a fermata, false otherwise
+     */
 
     public void setFermata(boolean fermata){
     }
 
+    /**
+     * Checks whether the note has a fermata.
+     * <p>
+     * Currently always returns false.
+     * </p>
+     *
+     * @return true if the note has a fermata, false otherwise
+     */
+
     public boolean hasFermata(){
         return false;
     }
+    /**
+     * Sets the number of harmonics to apply to this note.
+     * <p>
+     * Currently a placeholder with no effect.
+     * </p>
+     *
+     * @param n the number of harmonics
+     */
 
     public void setNumHarmonics(int n){
 
     }
+
+    /**
+     * Returns the number of harmonics applied to this note.
+     * <p>
+     * Currently always returns 0.
+     * </p>
+     *
+     * @return the number of harmonics
+     */
 
     public int getNumHarmonics(){
         return 0;

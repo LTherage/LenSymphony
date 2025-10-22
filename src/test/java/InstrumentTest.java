@@ -12,6 +12,9 @@ import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
  */
 class InstrumentTest {
 
+    /**
+     * test not null synthesizer for each instrument.
+     */
     @Test
     void testAllInstrumentsHaveNonNullSynthesizer() {
         // Test that all instruments have a non-null synthesizer
@@ -21,6 +24,9 @@ class InstrumentTest {
         }
     }
 
+    /**
+     * test that getSynthesizer returns a valid instance for each instrument.
+     */
     @Test
     void testGetSynthesizerReturnsValidInstance() {
         // Test that getSynthesizer returns a valid instance for each instrument
@@ -35,6 +41,9 @@ class InstrumentTest {
         }
     }
 
+    /**
+     * test that toString returns capitalized instrument names.
+     */
     @Test
     void testToStringFormat() {
         // Test that toString returns capitalized instrument names
@@ -48,6 +57,9 @@ class InstrumentTest {
         assertEquals("Clarinette", Instrument.CLARINETTE.toString());
     }
 
+    /**
+     * test that fromName returns the correct instrument for each input.
+     */
     @Test
     void testFromNameWithExactMatches() {
         // Test exact instrument name matches
@@ -64,6 +76,9 @@ class InstrumentTest {
         assertEquals(Instrument.CELLO, Instrument.fromName("cello"));
     }
 
+    /**
+     * test FromName with instrument name abbreviations.
+     */
     @Test
     void testFromNameWithAbbreviations() {
         // Test instrument name abbreviations
@@ -76,6 +91,9 @@ class InstrumentTest {
         assertEquals(Instrument.CELLO, Instrument.fromName("Vc"));
     }
 
+    /**
+     * test FromName with instrument names that include full instrument names.
+     */
     @Test
     void testFromNameWithFullNames() {
         // Test full instrument names
@@ -87,12 +105,18 @@ class InstrumentTest {
         assertEquals(Instrument.CELLO, Instrument.fromName("bass"));
     }
 
+    /**
+     * test FromName with null input.
+     */
     @Test
     void testFromNameWithNull() {
         // Test that null input returns default instrument (PIANO)
         assertEquals(Instrument.PIANO, Instrument.fromName(null));
     }
 
+    /**
+     * test FromName with unknown instrument name.
+     */
     @Test
     void testFromNameWithUnknownName() {
         // Test that unknown instrument names return default instrument (PIANO)
@@ -102,6 +126,9 @@ class InstrumentTest {
         assertEquals(Instrument.PIANO, Instrument.fromName("harmonica"));
     }
 
+    /**
+     * test FromName with instrument names that are mixed case.
+     */
     @Test
     void testFromNameCaseInsensitivity() {
         // Test case insensitivity
@@ -112,6 +139,9 @@ class InstrumentTest {
         assertEquals(Instrument.FLUTE, Instrument.fromName("Flute"));
     }
 
+    /**
+     * test Instrument values.
+     */
     @Test
     void testInstrumentValues() {
         // Test that all expected instruments are present (ignore order)
@@ -129,6 +159,9 @@ class InstrumentTest {
         assertTrue(Arrays.asList(values).contains(Instrument.TRUMPET));
     }
 
+    /**
+     * test Instrument names.
+     */
     @Test
     void testInstrumentNames() {
         // Test instrument name constants
@@ -142,6 +175,9 @@ class InstrumentTest {
         assertEquals("TRUMPET", Instrument.TRUMPET.name());
     }
 
+    /**
+     * test FromName with edge cases.
+     */
     @Test
     void testFromNameEdgeCases() {
         // Test edge cases - current implementation doesn't handle whitespace
@@ -159,6 +195,9 @@ class InstrumentTest {
         // assertEquals(Instrument.FLUTE, Instrument.fromName(" flute"));
     }
 
+    /**
+     * test FromName mapping consistency.
+     */
     @Test
     void testFromNameMappingConsistency() {
         // Test that mappings are consistent
@@ -167,6 +206,9 @@ class InstrumentTest {
         assertEquals(Instrument.fromName("bass"), Instrument.fromName("contrabass"));
     }
 
+    /**
+     * test that each instrument has a unique synthesizer instance.
+     */
     @Test
     void testSynthesizerUniqueness() {
         // Test that each instrument has a unique synthesizer instance

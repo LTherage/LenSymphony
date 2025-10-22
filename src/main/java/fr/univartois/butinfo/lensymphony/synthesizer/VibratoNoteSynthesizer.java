@@ -14,20 +14,43 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * Default parameters: depth = 0.01, rate = 6 Hz
  */
 public final class VibratoNoteSynthesizer extends NoteSynthesizerDecorator {
-
+    /**
+     * The depth of the vibrato effect (e.g., 0.01).
+     */
     private final double depth;
+    /**
+     * The vibrato rate (e.g., 6 Hz).
+     */
     private final double rate;
 
+    /**
+     * Creates a new VibratoNoteSynthesizer.
+     * @param baseSynthesizer
+     */
     public VibratoNoteSynthesizer(NoteSynthesizer baseSynthesizer) {
         this(baseSynthesizer, 0.01, 6.0);
     }
 
+    /**
+     * Creates a new VibratoNoteSynthesizer.
+     * @param baseSynthesizer
+     * @param depth
+     * @param rate
+     */
     public VibratoNoteSynthesizer(NoteSynthesizer baseSynthesizer, double depth, double rate) {
         super(baseSynthesizer);
         this.depth = depth;
         this.rate = rate;
     }
 
+    /**
+     * function synthesize()
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level for the note (0.0 to 1.0).
+     *
+     * @return
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double[] baseSamples = super.synthesize(note, tempo, volume);

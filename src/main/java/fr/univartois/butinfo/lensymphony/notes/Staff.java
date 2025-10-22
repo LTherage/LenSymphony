@@ -13,15 +13,19 @@ import java.util.Objects;
  */
 public class Staff implements Iterable<Note> {
 
+    /**
+     * The current playback time in seconds.
+     */
+
     private double currentTime = 0.0; // en secondes
 
     /**
-     * L'instrument associé à cette portée.
+     * The instrument associated with this staff.
      */
     private final Instrument instrument;
 
     /**
-     * La liste des notes contenues dans la portée.
+     * The list of notes contained in this staff.
      */
     private final List<Note> notes = new ArrayList<>();
 

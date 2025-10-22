@@ -24,10 +24,18 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 
 class ADSRDecoratorTest {
-
+    /**
+     * Note synthesizer used for testing.
+     */
     private NoteSynthesizer baseSynth;
+    /**
+     * Fake note used for testing.
+     */
     private Note fakeNote;
 
+    /**
+     * Sets up the test environment.
+     */
     @BeforeEach
     void setUp() {
 
@@ -55,6 +63,9 @@ class ADSRDecoratorTest {
         };
     }
 
+    /**
+     * test attack
+     */
     @Test
     void testAttackPhaseIncreasesLinearly() {
         ADSRDecorator adsr = new ADSRDecorator(baseSynth, 0.1, 0.1, 0.5, 0.2);
@@ -65,6 +76,9 @@ class ADSRDecoratorTest {
         assertTrue(samples[attackSamples / 2] < samples[attackSamples - 1]);
     }
 
+    /**
+     * test sustain
+     */
     @Test
     void testSustainPhaseIsConstant() {
         ADSRDecorator adsr = new ADSRDecorator(baseSynth, 0.1, 0.1, 0.5, 0.2);
@@ -81,6 +95,9 @@ class ADSRDecoratorTest {
         assertEquals(first, last, 0.01);
     }
 
+    /**
+     * test release
+     */
     @Test
     void testReleasePhaseDecreasesToZero() {
         ADSRDecorator adsr = new ADSRDecorator(baseSynth, 0.1, 0.1, 0.5, 0.2);
@@ -94,6 +111,9 @@ class ADSRDecoratorTest {
         assertTrue(endValue < 0.05, "Le son doit presque s’éteindre à la fin");
     }
 
+    /**
+     * test duration
+     */
     @Test
     void testDurationRespected() {
         ADSRDecorator adsr = new ADSRDecorator(baseSynth, 0.1, 0.1, 0.5, 0.2);

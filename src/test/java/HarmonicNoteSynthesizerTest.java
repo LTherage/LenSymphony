@@ -13,6 +13,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HarmonicNoteSynthesizerTest {
 
+    /**
+     * tests that the harmonic synthesizer correctly adds harmonics to a base note.
+     */
     @Test
     void testHarmonicSynthesizerAddsHarmonics() {
         // Arrange
@@ -39,6 +42,9 @@ class HarmonicNoteSynthesizerTest {
         assertTrue(harmonicRms > baseRms, "Le son harmonique devrait avoir plus d'énergie");
     }
 
+    /**
+     * tests that the harmonic synthesizer correctly handles rests.
+     */
     @Test
     void testNoHarmonicsForRest() {
         // Arrange
@@ -56,6 +62,9 @@ class HarmonicNoteSynthesizerTest {
         assertArrayEquals(baseSamples, harmonicSamples, 1e-9);
     }
 
+    /**
+     * tests that the harmonic synthesizer correctly handles a single harmonic.
+     */
     @Test
     void testSingleHarmonicReturnsBaseSound() {
         // Arrange
@@ -73,6 +82,9 @@ class HarmonicNoteSynthesizerTest {
         assertArrayEquals(baseSamples, harmonicSamples, 1e-9);
     }
 
+    /**
+     * test amplitude of harmonic waveform is normalised and does not saturate.
+     */
     @Test
     void testHarmonicAmplitudeDecreases() {
         // Arrange
@@ -91,7 +103,11 @@ class HarmonicNoteSynthesizerTest {
         assertTrue(maxAmplitude > 0.1, "L'amplitude doit être audible");
     }
 
-    // Méthodes utilitaires pour les tests
+    /**
+     * Calculate the root mean square of the given samples.
+     * @param samples
+     * @return
+     */
     private double calculateRMS(double[] samples) {
         double sum = 0;
         for (double sample : samples) {
@@ -100,6 +116,11 @@ class HarmonicNoteSynthesizerTest {
         return Math.sqrt(sum / samples.length);
     }
 
+    /**
+     * Find the maximum absolute value in the given samples.
+     * @param samples
+     * @return
+     */
     private double findMaxAbsoluteValue(double[] samples) {
         double max = 0;
         for (double sample : samples) {
