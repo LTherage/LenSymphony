@@ -165,6 +165,22 @@ public final class MusicXMLSaxParser extends DefaultHandler {
             Map.entry("note", this::endNote));
 
     /**
+     * The map associating each part ID to its instrument name.
+     */
+    private Map<String, String> partInstruments = new TreeMap<>();
+
+
+    /**
+     * Gets part instruments.
+     *
+     * @return the part instruments
+     */
+    public Map<String, String> getPartInstruments() {
+        return partInstruments;
+    }
+
+
+    /**
      * Creates a new MusicXMLSaxParser.
      *
      * @param noteFactory The factory to create the notes of the parsed music.
@@ -277,6 +293,12 @@ public final class MusicXMLSaxParser extends DefaultHandler {
      */
     @Override
     public void endElement(String uri, String localName, String qName) {
+        if ("instrument-name".equals(qName)) {
+            String instrumentName = textBuffer.toString().trim();
+            if (currentPartId != null) {
+                partInstruments.put(currentPartId, instrumentName);
+            }
+        }
         if (endElementHandlers.containsKey(qName)) {
             endElementHandlers.get(qName).run();
         }
