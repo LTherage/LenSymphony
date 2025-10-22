@@ -1,7 +1,8 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
+import java.util.function.BiFunction;
+import java.util.function.IntToDoubleFunction;
 
 /**
  * The {@code ComplexHarmonicSynthesizer} class is a decorator for a {@link NoteSynthesizer}
@@ -65,12 +66,13 @@ public class ComplexHarmonicSynthesizer implements NoteSynthesizer {
 
     private final NoteSynthesizer baseSynthesizer;
     private final int numHarmonics;
-    private final java.util.function.IntToDoubleFunction harmonicFunction;
-    private final java.util.function.BiFunction<Integer, Double, Double> amplitudeFunction;
+    private final IntToDoubleFunction harmonicFunction;
+    private final BiFunction<Integer, Double, Double> amplitudeFunction;
 
-    public ComplexHarmonicSynthesizer(NoteSynthesizer baseSynthesizer, int numHarmonics,
-                                      java.util.function.IntToDoubleFunction harmonicFunction,
-                                      java.util.function.BiFunction<Integer, Double, Double> amplitudeFunction) {
+    public ComplexHarmonicSynthesizer(NoteSynthesizer baseSynthesizer, int numHarmonics, IntToDoubleFunction harmonicFunction, BiFunction<Integer, Double, Double> amplitudeFunction) {
+        if (baseSynthesizer == null) {
+            throw new IllegalArgumentException("Base synthesizer must not be null");
+        }
         this.baseSynthesizer = baseSynthesizer;
         this.numHarmonics = numHarmonics;
         this.harmonicFunction = harmonicFunction;
@@ -79,20 +81,20 @@ public class ComplexHarmonicSynthesizer implements NoteSynthesizer {
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] base = baseSynthesizer.synthesize(note, tempo, volume);
-        int sampleCount = base.length;
-        double[] result = new double[sampleCount];
+        // collect signal du synthe de base
+        double[] result = baseSynthesizer.synthesize(note, tempo, volume);
+        int sampleCount = result.length;
         double freq = note.getFrequency();
-        for (int i = 1; i <= numHarmonics; i++) {
+
+        // Ajout harmoniques au signal
+        for (int i = 2; i <= numHarmonics; i++) {
             double harmonicRatio = harmonicFunction.applyAsDouble(i);
+
             for (int t = 0; t < sampleCount; t++) {
                 double time = t / (double) SAMPLE_RATE;
                 double amp = amplitudeFunction.apply(i, time) * volume;
-                result[t] += amp * Math.sin(2 * Math.PI * freq * harmonicRatio * time);
+                result[t] += amp * Math.sin(2 * Math.PI * freq * harmonicRatio * time)/ numHarmonics;
             }
-        }
-        for (int i = 0; i < sampleCount; i++) {
-            result[i] = (result[i] + base[i]) / (numHarmonics + 1);
         }
         return result;
     }
