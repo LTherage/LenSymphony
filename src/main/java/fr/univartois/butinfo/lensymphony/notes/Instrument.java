@@ -29,7 +29,7 @@ public enum Instrument {
                             ),
                             0.003, 5.5
                     ),
-                    0.052
+                    0.00052
             )
     ),
 
@@ -42,7 +42,7 @@ public enum Instrument {
                             ),
                             0.006, 6.0
                     ),
-                    0.03
+                    0.0003
             )
     ),
 

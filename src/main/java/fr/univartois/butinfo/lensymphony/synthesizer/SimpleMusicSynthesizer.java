@@ -19,7 +19,7 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  */
 public final class SimpleMusicSynthesizer implements MusicSynthesizer {
 
-    private static final double DEFAULT_VOLUME = 0.5;
+    private static final double DEFAULT_VOLUME = 2;
 
     /** Tempo in BPM */
     private int tempo;
