@@ -33,6 +33,20 @@ package fr.univartois.butinfo.lensymphony.notes;
  */
 public interface Note {
 
+    /**
+     * Returns the MIDI value of this note.
+     * MIDI values range from 0 to 127, where 60 is middle C (C4).
+     *
+     * @return The MIDI value of this note, or -1 if this is a rest/silence.
+     */
+    default int getMidiValue() {
+        if (getPitch() == null) {
+            return -1; // Silence
+        }
+        // Calcul basique à partir de la fréquence
+        return (int) Math.round(69 + 12 * Math.log(getFrequency() / 440.0) / Math.log(2));
+    }
+
     void setStartTime(double seconds);
 
     double getStartTime(int tempo);
