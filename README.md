@@ -9,10 +9,10 @@ synthesize the sound of a complete musical piece using virtual instruments.
 
 ## Overview
 
+```plantuml
 
 This library is composed of the following classes:
 
-```plantuml
 @startuml
 ' -------------------- '
 ' Note representations '
@@ -300,6 +300,14 @@ class ComplexHarmonicSynthesizer implements NoteSynthesizer {
 + synthesize(note: Note, tempo: int, volume: double): double[]
   }
 
+' ----- Percussion & Instrument Synthesizers ----- '
+
+class CymbalSynthesizer implements NoteSynthesizer
+class SnareSynthesizer implements NoteSynthesizer
+class TimbaleSynthesizer implements NoteSynthesizer
+class TriangleSynthesizer implements NoteSynthesizer
+class XylophoneSynthesizer implements NoteSynthesizer
+
 NoteSynthesizer <|.. BasicNoteSynthesizer
 NoteSynthesizer <|.. HarmonicNoteSynthesizer
 NoteSynthesizer <|.. FermataNoteSynthesizer
@@ -308,6 +316,12 @@ NoteSynthesizer <|.. ADSRDecorator
 NoteSynthesizer <|.. VibratoNoteSynthesizer
 NoteSynthesizer <|.. NoiseNoteSynthesizer
 NoteSynthesizer <|.. ComplexHarmonicSynthesizer
+
+NoteSynthesizer <|.. CymbalSynthesizer
+NoteSynthesizer <|.. SnareSynthesizer
+NoteSynthesizer <|.. TimbaleSynthesizer
+NoteSynthesizer <|.. TriangleSynthesizer
+NoteSynthesizer <|.. XylophoneSynthesizer
 
 HarmonicNoteSynthesizer o-- "1" NoteSynthesizer
 FermataNoteSynthesizer o-- "1" NoteSynthesizer
@@ -397,12 +411,12 @@ LenSymphony --> Instrument : << uses >>
 | Application of an ADSR envelope to the sound of a note | Decorator or Strategy (applied to synthesizer output)                             | Ludovic   |
 | Application of a vibrato to the sound of a note        | Decorator (signal modulation)                                                     | Flavio    |
 | Addition of random noise to the sound of a note        | Decorator (noise layer)                                                           | Samuel    |
-| Synthesis of the bass drum sound                       | Strategy, Concrete Synthesizer                                                    |           |
-| Synthesis of the snare drum sound                      | Strategy, Concrete Synthesizer                                                    |           |
-| Synthesis of the cymbal sound                          | Strategy, Concrete Synthesizer                                                    |           |
-| Synthesis of the triangle sound                        | Strategy, Concrete Synthesizer                                                    |           |
-| Synthesis of the timpani sound                         | Strategy, Concrete Synthesizer                                                    |           |
-| Synthesis of the xylophone sound                       | Strategy, Concrete Synthesizer                                                    |           |
+| Synthesis of the bass drum sound                       | Strategy, Concrete Synthesizer                                                    | Ludovic   |
+| Synthesis of the snare drum sound                      | Strategy, Concrete Synthesizer                                                    | Samuel    |
+| Synthesis of the cymbal sound                          | Strategy, Concrete Synthesizer                                                    | Ludovic   |
+| Synthesis of the triangle sound                        | Strategy, Concrete Synthesizer                                                    | Flavio    |
+| Synthesis of the timpani sound                         | Strategy, Concrete Synthesizer                                                    | Flavio    |
+| Synthesis of the xylophone sound                       | Strategy, Concrete Synthesizer                                                    | Samuel    |
 | Definition of virtual instruments                      | Strategy, Factory (each instrument defines its own synthesis method)              |           |
 | Synthesis of the ensemble piece sound                  | Composite, Facade (SimpleMusicSynthesizer coordinating multiple parts)            |           |
 | Command line management                                | Facade, Command                                                                   |           |
