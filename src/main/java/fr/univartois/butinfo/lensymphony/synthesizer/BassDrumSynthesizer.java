@@ -72,7 +72,7 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double duration = note.getDuration(tempo) * 60.0 / tempo;
+        double duration = note.getDuration(tempo) / 1000.0;
         int sampleCount = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[sampleCount];
 
