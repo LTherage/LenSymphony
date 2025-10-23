@@ -17,17 +17,38 @@ import java.util.Random;
  * @version 1.0
  */
 public final class CymbalSynthesizer implements NoteSynthesizer {
+    /**
+     * The singleton instance of this synthesizer.
+     */
 
     private static final CymbalSynthesizer INSTANCE = new CymbalSynthesizer();
 
+    /**
+     * The sample rate of the synthesizer.
+     */
     private static final Random RANDOM = new Random();
 
+    /**
+     * The sample rate of the synthesizer.
+     */
     private CymbalSynthesizer() {}
 
+    /**
+     * Returns the single instance of {@code CymbalSynthesizer}.
+     * @return The singleton instance.
+     */
     public static CymbalSynthesizer getInstance() {
         return INSTANCE;
     }
 
+    /**
+     * Synthesizes a cymbal sound using a white noise signal modulated by an exponential amplitude envelope.
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level for the note (0.0 to 1.0).
+     *
+     * @return An array of audio samples representing the synthesized cymbal sound.
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
 

@@ -14,11 +14,20 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * @author Samuel
  */
-public class CaisseClaireSynthesizerTest {
+public class SnareSynthesizerTest {
 
+    /**
+     * The synthesizer under test.
+     */
     private SnareSynthesizer synth;
+    /**
+     * A fake note used for testing.
+     */
     private Note mockNote;
 
+    /**
+     * Sets up the test environment.
+     */
     @BeforeEach
     void setUp() {
         synth = SnareSynthesizer.getInstance();
@@ -47,12 +56,18 @@ public class CaisseClaireSynthesizerTest {
         };
     }
 
+    /**
+     * Tests that the SnareSynthesizer is a singleton.
+     */
     @Test
     void testSingletonInstance() {
         SnareSynthesizer synth2 = SnareSynthesizer.getInstance();
         assertSame(synth, synth2, "Le synthétiseur doit être un singleton.");
     }
 
+    /**
+     * test that the synthesize method returns non-null samples.
+     */
     @Test
     void testGenerateNonEmptySignal() {
         double[] result = synth.synthesize(mockNote, 120, 1.0);
@@ -60,6 +75,9 @@ public class CaisseClaireSynthesizerTest {
         assertTrue(result.length > 0, "Le tableau généré doit contenir des échantillons.");
     }
 
+    /**
+     * test that the synthesized signal contains variation and is not a flat line.
+     */
     @Test
     void testSignalAmplitudeWithinRange() {
         double[] result = synth.synthesize(mockNote, 120, 1.0);
@@ -69,6 +87,9 @@ public class CaisseClaireSynthesizerTest {
         }
     }
 
+    /**
+     *  test that the synthesized signal is zero when the volume is zero.
+     */
     @Test
     void testZeroVolumeProducesSilence() {
         double[] result = synth.synthesize(mockNote, 120, 0.0);

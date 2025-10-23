@@ -7,12 +7,21 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * Le son est basé sur un balayage de fréquence dépendant de la note jouée.
  */
 public class TimbaleSynthesizer implements NoteSynthesizer {
-
+    /**
+     * Sample rate of the synthesizer.
+     */
     private static TimbaleSynthesizer instance;
 
+    /**
+     * Private constructor to prevent instantiation.
+     */
     private TimbaleSynthesizer() {
     }
 
+    /**
+     * Returns the single instance of {@code TimbaleSynthesizer}.
+     * @return The singleton instance.
+     */
     public static synchronized TimbaleSynthesizer getInstance() {
         if (instance == null) {
             instance = new TimbaleSynthesizer();
@@ -20,6 +29,14 @@ public class TimbaleSynthesizer implements NoteSynthesizer {
         return instance;
     }
 
+    /**
+     * Synthesizes a note.
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level for the note (0.0 to 1.0).
+     *
+     * @return An array of audio samples representing the synthesized note.
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo) / 1000.0;

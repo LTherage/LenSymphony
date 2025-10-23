@@ -10,10 +10,18 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class XylophoneSynthesizerTest {
-
+    /**
+     * The instance of the synthesizer to test.
+     */
     private XylophoneSynthesizer synth;
+    /**
+     * A fake note used for testing.
+     */
     private Note mockNote;
 
+    /**
+     * Sets up the test environment.
+     */
     @BeforeEach
     void setUp() {
         synth = XylophoneSynthesizer.getInstance();
@@ -42,12 +50,18 @@ class XylophoneSynthesizerTest {
         };
     }
 
+    /**
+     * Tests that the XylophoneSynthesizer is a singleton.
+     */
     @Test
     void testSingletonInstance() {
         XylophoneSynthesizer synth2 = XylophoneSynthesizer.getInstance();
         assertSame(synth, synth2, "Le synthétiseur doit être un singleton.");
     }
 
+    /**
+     * test that the synthesize method returns non-null samples.
+     */
     @Test
     void testGenerateNonEmptySignal() {
         double[] result = synth.synthesize(mockNote, 120, 1.0);
@@ -55,6 +69,9 @@ class XylophoneSynthesizerTest {
         assertTrue(result.length > 0, "Le tableau généré doit contenir des échantillons.");
     }
 
+    /**
+     * test that the synthesized signal contains variation and is not a flat line.
+     */
     @Test
     void testSignalAmplitudeWithinRange() {
         double[] result = synth.synthesize(mockNote, 120, 1.0);
@@ -65,6 +82,9 @@ class XylophoneSynthesizerTest {
         }
     }
 
+    /**
+     * test that the synthesized signal is higher when the volume is higher.
+     */
     @Test
     void testVolumeScaling() {
         double[] loud = synth.synthesize(mockNote, 120, 1.0);
@@ -76,6 +96,9 @@ class XylophoneSynthesizerTest {
         assertTrue(avgLoud > avgQuiet, "Un volume plus fort doit produire une amplitude moyenne plus élevée.");
     }
 
+    /**
+     * test that the synthesized signal is silence when the volume is zero.
+     */
     @Test
     void testZeroVolumeProducesSilence() {
         double[] result = synth.synthesize(mockNote, 120, 0.0);

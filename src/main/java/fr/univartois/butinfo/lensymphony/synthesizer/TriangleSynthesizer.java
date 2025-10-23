@@ -17,8 +17,15 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @version 0.1.0
  */
 public final class TriangleSynthesizer implements NoteSynthesizer {
+    /**
+     * Singleton instance of this synthesizer.
+     */
     private static TriangleSynthesizer instance;
 
+    /**
+     * Private constructor to prevent instantiation.
+     * @return TriangleSynthesizer instance
+     */
     public static synchronized TriangleSynthesizer getInstance() {
         if (instance == null) {
             instance = new TriangleSynthesizer();
@@ -26,6 +33,14 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
         return instance;
     }
 
+    /**
+     * Synthesizes a triangle-like inharmonic sound.
+     * @param note The note to synthesize.
+     * @param tempo The tempo in beats per minute (BPM).
+     * @param volume The volume level for the note (0.0 to 1.0).
+     *
+     * @return
+     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo) / 1000.0; // durée en secondes
