@@ -76,23 +76,17 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
         int sampleCount = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[sampleCount];
 
-        double f0 = 80;
-        double f1 = 40;
-        double attackTime = 0.01;
+        if(note.getFrequency() == 0){
+            return samples;
+        }
 
         for (int i = 0; i < sampleCount; i++) {
             double t = i / (double) SAMPLE_RATE;
-
-            double freq = f1 + (f0 - f1) * Math.exp(-20 * t);
-
-            double env = (t < attackTime) ? t / attackTime : Math.exp(-3 * (t - attackTime));
-
-            double click = (t < 0.005) ? (Math.random() * 0.1) : 0.0;
-
-            samples[i] = volume * env * Math.sin(2 * Math.PI * freq * t) + click;
+            double f = fStart + t * (fEnd - fStart) / duration;
+            double amplitude = volume * Math.exp(-5 * t);
+            samples[i] = amplitude * Math.sin(2 * Math.PI * f * t);
         }
 
         return samples;
     }
-
 }

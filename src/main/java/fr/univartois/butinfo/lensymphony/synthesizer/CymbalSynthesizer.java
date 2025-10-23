@@ -56,7 +56,6 @@ public final class CymbalSynthesizer implements NoteSynthesizer {
             return new double[0];
         }
 
-
         double duration = note.getDuration(tempo) / 1000.0;
         int length = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[length];
@@ -64,15 +63,16 @@ public final class CymbalSynthesizer implements NoteSynthesizer {
         double a = 0.02;
         double d = 0.3;
 
+        if(note.getFrequency() == 0){
+            return samples;
+        }
+
         for (int i = 0; i < length; i++) {
             double t = i / (double) SAMPLE_RATE;
 
-
             double e = (t < a) ? (t / a) : Math.exp((a - t) / d);
 
-
             int noise = RANDOM.nextInt(-1, 1);
-
 
             samples[i] = volume * e * noise * Math.sin(4000 * Math.PI * t);
         }
