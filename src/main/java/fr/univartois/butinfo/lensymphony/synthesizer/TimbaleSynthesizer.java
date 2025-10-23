@@ -49,15 +49,13 @@ public class TimbaleSynthesizer implements NoteSynthesizer {
         for (int j = 0; j < nSamples; j++) {
             double t = j / (double) SAMPLE_RATE;
 
-            // Accentuation des graves : fréquence descend plus doucement
             double currentFreq = f + t * (0.6 * f - f) / duration;
 
             double env = Math.exp(-5 * t);
             double sum = 0;
 
-            // Poids plus élevé pour les basses harmoniques
             for (int i = 1; i <= nHarmonics; i++) {
-                double weight = 1.0 / i; // diminue avec l'harmonique
+                double weight = 1.0 / i;
                 sum += weight * Math.sin(2 * Math.PI * i * currentFreq * t) * Math.exp(-i);
             }
 
