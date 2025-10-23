@@ -17,6 +17,14 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @version 0.1.0
  */
 public final class TriangleSynthesizer implements NoteSynthesizer {
+    private static TriangleSynthesizer instance;
+
+    public static synchronized TriangleSynthesizer getInstance() {
+        if (instance == null) {
+            instance = new TriangleSynthesizer();
+        }
+        return instance;
+    }
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
