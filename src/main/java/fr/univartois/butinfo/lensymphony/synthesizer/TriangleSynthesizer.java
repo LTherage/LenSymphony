@@ -43,24 +43,34 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double duration = note.getDuration(tempo) / 1000.0; // durée en secondes
+        double duration = note.getDuration(tempo) / 1000.0;
         int length = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[length];
+
+
+        double frequency = note.getFrequency() * 4;
+        int harmonics = 25;
+        double decayFactor = 3.0;
+
 
         for (int i = 0; i < length; i++) {
             double t = i / (double) SAMPLE_RATE;
             double sum = 0.0;
 
-            // Formule donnée : s(t) = Σ exp(−5·(0.5+0.3·i)) · sin(4π·(2000+800·i)·t)
-            for (int j = 0; j < 5; j++) { // nombre d'harmoniques arbitraire, ajustable
-                sum += Math.exp(-5 * (0.5 + 0.3 * j)) * Math.sin(4 * Math.PI * (2000 + 800 * j) * t);
+
+            for (int n = 1; n <= harmonics; n += 2) {
+                sum += Math.pow(-1, (n - 1) / 2) * Math.sin(2 * Math.PI * n * frequency * t) / n;
             }
 
-            samples[i] = volume * sum;
+
+            double envelope = Math.exp(-decayFactor * t / duration);
+            samples[i] = volume * sum * envelope*0.33;
         }
+
 
         return samples;
     }
+
 }
 
 
