@@ -6,9 +6,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
 /**
- * Unit tests for the {@link TimbaleSynthesizer} class.
+ * Unit tests for the {@link KettleDrumSynthesizer} class.
  *
- * <p>This class tests basic functionality of the TimbaleSynthesizer,
+ * <p>This class tests basic functionality of the KettleDrumSynthesizer,
  * including sample generation, amplitude response to volume,
  * signal variation, and behavior at different tempos.</p>
  *
@@ -22,14 +22,14 @@ import org.junit.jupiter.api.Assertions;
  * @author Ludovic
  * @version 0.1.0
  */
-class TimbaleSynthesizerTest {
+class KettleDrumSynthesizerTest {
 
-    private TimbaleSynthesizer synth;
+    private KettleDrumSynthesizer synth;
     private Note testNote;
 
     @BeforeEach
     void setUp() {
-        synth = TimbaleSynthesizer.getInstance();
+        synth = KettleDrumSynthesizer.getInstance();
         testNote = new NoteImpl(NotePitch.of(PitchClass.C, 4), NoteValue.QUARTER, 1.0);
     }
 

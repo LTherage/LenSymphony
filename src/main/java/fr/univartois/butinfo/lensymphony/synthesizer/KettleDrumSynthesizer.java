@@ -6,25 +6,25 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * Synthétiseur simulant le son d'une timbale.
  * Le son est basé sur un balayage de fréquence dépendant de la note jouée.
  */
-public class TimbaleSynthesizer implements NoteSynthesizer {
+public class KettleDrumSynthesizer implements NoteSynthesizer {
     /**
      * Sample rate of the synthesizer.
      */
-    private static TimbaleSynthesizer instance;
+    private static KettleDrumSynthesizer instance;
 
     /**
      * Private constructor to prevent instantiation.
      */
-    private TimbaleSynthesizer() {
+    private KettleDrumSynthesizer() {
     }
 
     /**
-     * Returns the single instance of {@code TimbaleSynthesizer}.
+     * Returns the single instance of {@code KettleDrumSynthesizer}.
      * @return The singleton instance.
      */
-    public static synchronized TimbaleSynthesizer getInstance() {
+    public static synchronized KettleDrumSynthesizer getInstance() {
         if (instance == null) {
-            instance = new TimbaleSynthesizer();
+            instance = new KettleDrumSynthesizer();
         }
         return instance;
     }
