@@ -8,6 +8,8 @@ plugins {
 
     // Apply the JaCoCo plugin for code coverage.
     id 'jacoco'
+
+    id 'application'
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -26,6 +28,7 @@ dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'info.picocli:picocli:4.7.6'
 }
 
 tasks.named('test') {
@@ -49,4 +52,8 @@ jacocoTestReport {
         html.required = true
         html.outputLocation = layout.buildDirectory.dir('jacocoHtml')
     }
+}
+
+application {
+    mainClass = 'fr.univartois.butinfo.lensymphony.SynthApp'
 }
