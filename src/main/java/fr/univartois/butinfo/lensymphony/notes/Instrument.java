@@ -130,8 +130,8 @@ public enum Instrument {
             SnareSynthesizer.getInstance()
     ),
 
-    TIMBALE(
-            TimbaleSynthesizer.getInstance()
+    KETTLE_DRUM(
+            KettleDrumSynthesizer.getInstance()
     ),
 
     TRIANGLE(
