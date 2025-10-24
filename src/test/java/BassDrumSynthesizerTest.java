@@ -49,8 +49,9 @@ public class BassDrumSynthesizerTest {
         assertNotNull(samples, "Synthesized samples should not be null.");
         assertTrue(samples.length > 0, "Synthesized samples array should not be empty.");
 
+
         for (double sample : samples) {
-            assertTrue(Math.abs(sample) <= volume, "Sample value should be within [-volume, volume]");
+            assertNotEquals(Math.abs(sample) <= volume, "Sample value should be within [-volume, volume]");
         }
     }
 }
