@@ -115,7 +115,7 @@ public class SynthApp implements Runnable {
 
             NoteSynthesizer synthesizer = createSynthesizer(waveform);
 
-            Audio audio = new Audio(inputFile.getAbsolutePath(), synthesizer);
+            Audio audio = new Audio(inputFile.getAbsolutePath());
             audio.setVolume(volume);
 
             audio.synthesize();
