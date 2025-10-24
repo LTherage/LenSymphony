@@ -66,19 +66,29 @@ public class SnareSynthesizer implements NoteSynthesizer {
      * @return An array of audio samples representing the synthesized snare drum sound.
      */
 
-    @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo) / 1000.0;
         int n = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[n];
         double a = Math.min(0.01, duration);
 
+
+        if(note.getFrequency() == 0){
+            return samples;
+        }
+
+
         for (int i = 0; i < n; i++) {
             double t = i / (double) SAMPLE_RATE;
             double e = (t < a) ? t / a : Math.exp(15 * (a - t));
             samples[i] = volume * e * random.nextDouble(-1,1);
         }
+
+
         return samples;
     }
+
+
+
 
 }
