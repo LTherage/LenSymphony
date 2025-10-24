@@ -79,9 +79,11 @@ public class SynthApp implements Runnable {
             System.out.println("2 : mystere-2.xml");
             System.out.println("3 : mystere-3.xml");
             System.out.println("4 : mystere-4.xml");
-            System.out.println("5 : scooby-doo.xml");
-            System.out.println("6 : the-simpsons.xml");
-            System.out.println("7 : uefa.xml");
+            System.out.println("5 : mystere-5.xml");
+            System.out.println("6 : mystere-6.xml");
+            System.out.println("7 : scooby-doo.xml");
+            System.out.println("8 : the-simpsons.xml");
+            System.out.println("9 : uefa.xml");
 
             System.out.print("Votre choix (numéro) : ");
             int file = in.nextInt();
@@ -102,12 +104,18 @@ public class SynthApp implements Runnable {
                     inputFile = new File("examples/mystere-4.xml");
                     break;
                 case 5:
-                    inputFile =  new File("examples/scooby-doo.xml");
+                    inputFile =  new File("examples/mystere-5.xml");
                     break;
                 case 6:
-                    inputFile = new File("examples/the-simpsons.xml");
+                    inputFile =  new File("examples/mystere-6.xml");
                     break;
                 case 7:
+                    inputFile =  new File("examples/scooby-doo.xml");
+                    break;
+                case 8:
+                    inputFile = new File("examples/the-simpsons.xml");
+                    break;
+                case 9:
                     inputFile =  new File("examples/uefa.xml");
                     break;
 
