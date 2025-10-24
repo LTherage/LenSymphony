@@ -84,7 +84,7 @@ public class AudioTest {
      */
     @Test
     public void testPlayAudio() throws Exception {
-        Audio audio = new Audio("examples/mystere-1.xml");
+        Audio audio = new Audio("examples/hello_world.xml");
         audio.synthesize();
         audio.play();
         // Manual check: listen to the output to verify correctness
