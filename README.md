@@ -10,9 +10,6 @@ synthesize the sound of a complete musical piece using virtual instruments.
 ## Overview
 
 ```plantuml
-
-This library is composed of the following classes:
-
 @startuml
 ' -------------------- '
 ' Note representations '
@@ -133,7 +130,6 @@ DottedNoteDecorator o-- Note
 TiedNoteComposite o-- "*" Note
 NotePitch o-- PitchClass
 
-
 interface AbstractNoteFactory {
 + createRest(value: NoteValue): Note
 + createNote(pitch: NotePitch, value: NoteValue): Note
@@ -162,7 +158,6 @@ BasicNoteFactory --> SilenceImpl : << creates >>
 BasicNoteFactory --> DottedNoteDecorator : << creates >>
 BasicNoteFactory --> TiedNoteComposite : << creates >>
 
-
 ' -------------------- '
 ' Instrument & Staff   '
 ' -------------------- '
@@ -170,9 +165,17 @@ BasicNoteFactory --> TiedNoteComposite : << creates >>
 enum Instrument {
 + {static} PIANO
 + {static} HARMONIC_PIANO
++ {static} FLUTE
++ {static} SAXOPHONE
++ {static} TRUMPET
++ {static} CLARINETTE
++ {static} GUITAR
++ {static} BASS_DRUM
++ {static} CYMBAL
 - synthesizer: NoteSynthesizer
 
 + getSynthesizer(): NoteSynthesizer
++ {static} fromName(name: String): Instrument
 + toString(): String
   }
 
@@ -206,7 +209,6 @@ Staff o-- "*" Note
 Staff o-- "1" Instrument
 Piece o-- "*" Staff
 
-
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -215,15 +217,16 @@ class MusicXMLSaxParser {
 - noteFactory: AbstractNoteFactory
 - tempo: int
 - parts: Map<String,List<Note>>
+- partInstruments: Map<String,String>
 
 + MusicXMLSaxParser(noteFactory: AbstractNoteFactory)
 + getTempo(): int
 + getParts(): Map<String,List<Note>>
++ getPartInstruments(): Map<String,String>
 + getNotes(partId: String): List<Note>
   }
 
 MusicXMLSaxParser --> AbstractNoteFactory : << uses >>
-
 
 ' --------------- '
 ' Sound synthesis '
@@ -235,6 +238,54 @@ interface NoteSynthesizer {
   }
 
 class BasicNoteSynthesizer implements NoteSynthesizer {
++ synthesize(note: Note, tempo: int, volume: double): double[]
+  }
+
+class SimpleNoteSynthesizer implements NoteSynthesizer {
+- waveType: int
+
++ SimpleNoteSynthesizer(waveType: int)
++ synthesize(note: Note, tempo: int, volume: double): double[]
+  }
+
+class SquareNoteSynthesizer implements NoteSynthesizer {
+- channel: int
+
++ SquareNoteSynthesizer(channel: int)
++ synthesize(note: Note, tempo: int, volume: double): double[]
+  }
+
+class SawtoothNoteSynthesizer implements NoteSynthesizer {
+- channel: int
+
++ SawtoothNoteSynthesizer(channel: int)
++ synthesize(note: Note, tempo: int, volume: double): double[]
+  }
+
+class FluteSynthesizer implements NoteSynthesizer {
+- parameters: FluteParameters
+
++ FluteSynthesizer()
++ FluteSynthesizer(vibratoDepth: double, vibratoRate: double, airNoiseFactor: double, brightness: double, attackTime: double, decayTime: double, sustainLevel: double, releaseTime: double, formantFrequency: double)
++ synthesize(note: Note, tempo: int, volume: double): double[]
+  }
+
+class BassDrumSynthesizer implements NoteSynthesizer {
+- {static} instance: BassDrumSynthesizer
+- fStart: double
+- fEnd: double
+
+- BassDrumSynthesizer(fStart: double, fEnd: double)
++ {static} getInstance(): BassDrumSynthesizer
++ synthesize(note: Note, tempo: int, volume: double): double[]
+  }
+
+class CymbalSynthesizer implements NoteSynthesizer {
+- {static} INSTANCE: CymbalSynthesizer
+- {static} RANDOM: Random
+
+- CymbalSynthesizer()
++ {static} getInstance(): CymbalSynthesizer
 + synthesize(note: Note, tempo: int, volume: double): double[]
   }
 
@@ -254,7 +305,7 @@ class FermataNoteSynthesizer implements NoteSynthesizer {
 + synthesize(note: Note, tempo: int, volume: double): double[]
   }
 
-' ----- New Decorators ----- '
+' ----- Decorators ----- '
 
 abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
 - decorated: NoteSynthesizer
@@ -300,15 +351,30 @@ class ComplexHarmonicSynthesizer implements NoteSynthesizer {
 + synthesize(note: Note, tempo: int, volume: double): double[]
   }
 
-' ----- Percussion & Instrument Synthesizers ----- '
+' ----- FluteSynthesizer Internal Classes ----- '
 
-class CymbalSynthesizer implements NoteSynthesizer
-class SnareSynthesizer implements NoteSynthesizer
-class TimbaleSynthesizer implements NoteSynthesizer
-class TriangleSynthesizer implements NoteSynthesizer
-class XylophoneSynthesizer implements NoteSynthesizer
+class FluteParameters {
++ vibratoDepth: double
++ vibratoRate: double
++ airNoiseFactor: double
++ brightness: double
++ attackTime: double
++ decayTime: double
++ sustainLevel: double
++ releaseTime: double
++ formantFrequency: double
+
++ FluteParameters()
++ FluteParameters(vibratoDepth: double, vibratoRate: double, airNoiseFactor: double, brightness: double, attackTime: double, decayTime: double, sustainLevel: double, releaseTime: double, formantFrequency: double)
+  }
 
 NoteSynthesizer <|.. BasicNoteSynthesizer
+NoteSynthesizer <|.. SimpleNoteSynthesizer
+NoteSynthesizer <|.. SquareNoteSynthesizer
+NoteSynthesizer <|.. SawtoothNoteSynthesizer
+NoteSynthesizer <|.. FluteSynthesizer
+NoteSynthesizer <|.. BassDrumSynthesizer
+NoteSynthesizer <|.. CymbalSynthesizer
 NoteSynthesizer <|.. HarmonicNoteSynthesizer
 NoteSynthesizer <|.. FermataNoteSynthesizer
 NoteSynthesizer <|.. NoteSynthesizerDecorator
@@ -317,19 +383,12 @@ NoteSynthesizer <|.. VibratoNoteSynthesizer
 NoteSynthesizer <|.. NoiseNoteSynthesizer
 NoteSynthesizer <|.. ComplexHarmonicSynthesizer
 
-NoteSynthesizer <|.. CymbalSynthesizer
-NoteSynthesizer <|.. SnareSynthesizer
-NoteSynthesizer <|.. TimbaleSynthesizer
-NoteSynthesizer <|.. TriangleSynthesizer
-NoteSynthesizer <|.. XylophoneSynthesizer
-
 HarmonicNoteSynthesizer o-- "1" NoteSynthesizer
 FermataNoteSynthesizer o-- "1" NoteSynthesizer
 ADSRDecorator o-- "1" NoteSynthesizer
 VibratoNoteSynthesizer o-- "1" NoteSynthesizer
 NoiseNoteSynthesizer o-- "1" NoteSynthesizer
 ComplexHarmonicSynthesizer o-- "1" NoteSynthesizer
-
 
 interface MusicSynthesizer {
 + synthesize(): void
@@ -367,12 +426,30 @@ class CompositeMusicSynthesizer implements MusicSynthesizer {
 + clearSynthesizers(): void
   }
 
+class Audio implements MusicSynthesizer {
+- {static} noteFactory: AbstractNoteFactory
+- compositeSynthesizer: CompositeMusicSynthesizer
+- volume: double
+
++ Audio(xmlPath: String)
++ setVolume(volume: double): void
++ synthesize(): void
++ getSamples(): double[]
++ getAudioData(): byte[]
++ play(): void
++ save(filename: String): void
++ main(args: String[]): void
+  }
+
 MusicSynthesizer <|.. SimpleMusicSynthesizer
 MusicSynthesizer <|.. CompositeMusicSynthesizer
+MusicSynthesizer <|.. Audio
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 CompositeMusicSynthesizer o-- "*" MusicSynthesizer
-
+Audio o-- CompositeMusicSynthesizer
+Audio --> AbstractNoteFactory
+Audio --> MusicXMLSaxParser
 
 ' ------------ '
 ' Main classes '
@@ -383,13 +460,42 @@ class LenSymphony {
 + {static} main(args: String[]): void
   }
 
+class SynthApp implements Runnable {
+- in: Scanner
+- inputFile: File
+- outputFile: File
+- play: boolean
+- voiceConfig: String
+- volume: double
+- waveform: String
+
++ run(): void
++ main(args: String[]): void
+- createSynthesizer(waveform: String): NoteSynthesizer
+  }
+
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
 LenSymphony --> CompositeMusicSynthesizer : << uses >>
 LenSymphony --> Instrument : << uses >>
+SynthApp --> Audio : << uses >>
+SynthApp --> SimpleNoteSynthesizer : << uses >>
+
+' ----- Relations d'instanciation ----- '
+Instrument --> NoteSynthesizer : << creates >>
+Instrument --> FluteSynthesizer
+Instrument --> BassDrumSynthesizer
+Instrument --> CymbalSynthesizer
+Instrument --> SquareNoteSynthesizer
+Instrument --> SawtoothNoteSynthesizer
+Instrument --> SimpleNoteSynthesizer
+Instrument --> ADSRDecorator
+Instrument --> HarmonicNoteSynthesizer
+Instrument --> VibratoNoteSynthesizer
+Instrument --> NoiseNoteSynthesizer
+
 @enduml
 ```
-
 
 ## Feature list
 
@@ -417,9 +523,9 @@ LenSymphony --> Instrument : << uses >>
 | Synthesis of the triangle sound                        | Strategy, Concrete Synthesizer                                                    | Flavio    |
 | Synthesis of the timpani sound                         | Strategy, Concrete Synthesizer                                                    | Flavio    |
 | Synthesis of the xylophone sound                       | Strategy, Concrete Synthesizer                                                    | Samuel    |
-| Definition of virtual instruments                      | Strategy, Factory (each instrument defines its own synthesis method)              |           |
-| Synthesis of the ensemble piece sound                  | Composite, Facade (SimpleMusicSynthesizer coordinating multiple parts)            |           |
-| Command line management                                | Facade, Command                                                                   |           |
+| Definition of virtual instruments                      | Strategy, Factory (each instrument defines its own synthesis method)              | Samuel    |
+| Synthesis of the ensemble piece sound                  | Composite, Facade (SimpleMusicSynthesizer coordinating multiple parts)            | Flavio    |
+| Command line management                                | Facade, Command                                                                   | Ludovic   |
 
 
 ## Team
