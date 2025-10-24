@@ -17,15 +17,8 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @version 0.1.0
  */
 public final class TriangleSynthesizer implements NoteSynthesizer {
-    /**
-     * Singleton instance of this synthesizer.
-     */
     private static TriangleSynthesizer instance;
 
-    /**
-     * Private constructor to prevent instantiation.
-     * @return TriangleSynthesizer instance
-     */
     public static synchronized TriangleSynthesizer getInstance() {
         if (instance == null) {
             instance = new TriangleSynthesizer();
@@ -33,44 +26,29 @@ public final class TriangleSynthesizer implements NoteSynthesizer {
         return instance;
     }
 
-    /**
-     * Synthesizes a triangle-like inharmonic sound.
-     * @param note The note to synthesize.
-     * @param tempo The tempo in beats per minute (BPM).
-     * @param volume The volume level for the note (0.0 to 1.0).
-     *
-     * @return
-     */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo) / 1000.0;
         int length = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[length];
 
-
         double frequency = note.getFrequency() * 4;
-        int harmonics = 25;
-        double decayFactor = 3.0;
-
+        int harmonics = 18;
+        double decayFactor = 0.75;
 
         for (int i = 0; i < length; i++) {
             double t = i / (double) SAMPLE_RATE;
             double sum = 0.0;
 
-
             for (int n = 1; n <= harmonics; n += 2) {
                 sum += Math.pow(-1, (n - 1) / 2) * Math.sin(2 * Math.PI * n * frequency * t) / n;
             }
 
-
             double envelope = Math.exp(-decayFactor * t / duration);
-            samples[i] = volume * sum * envelope*0.33;
+            samples[i] = volume * sum * envelope*0.5;
         }
-
-
         return samples;
     }
-
 }
 
 
