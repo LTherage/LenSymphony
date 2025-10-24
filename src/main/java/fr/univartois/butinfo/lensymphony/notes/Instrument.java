@@ -116,6 +116,30 @@ public enum Instrument {
                     ),
                     0.002
             )
+    ),
+
+    DRUM_BASS(
+            BassDrumSynthesizer.getInstance()
+    ),
+
+    CYMBAL(
+            CymbalSynthesizer.getInstance()
+    ),
+
+    SNARE(
+            SnareSynthesizer.getInstance()
+    ),
+
+    KETTLE_DRUM(
+            KettleDrumSynthesizer.getInstance()
+    ),
+
+    TRIANGLE(
+            TriangleSynthesizer.getInstance()
+    ),
+
+    XYLOPHONE(
+            XylophoneSynthesizer.getInstance()
     );
 
     /** The synthesizer used by this instrument */
