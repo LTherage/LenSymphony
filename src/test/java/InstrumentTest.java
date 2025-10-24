@@ -146,7 +146,7 @@ class InstrumentTest {
     void testInstrumentValues() {
         // Test that all expected instruments are present (ignore order)
         Instrument[] values = Instrument.values();
-        assertEquals(8, values.length, "Should have exactly 8 instruments");
+        assertEquals(14, values.length, "Should have exactly 14 instruments");
 
         // Verify all expected instruments are present without assuming order
         assertTrue(Arrays.asList(values).contains(Instrument.PIANO));
