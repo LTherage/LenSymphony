@@ -70,23 +70,21 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
      * @return an array of audio samples representing the synthesized bass drum
      */
 
-    @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo) / 1000.0;
         int sampleCount = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[sampleCount];
-
-        if(note.getFrequency() == 0){
-            return samples;
-        }
-
+        double f0 = 80;
+        double f1 = 40;
+        double attackTime = 0.01;
         for (int i = 0; i < sampleCount; i++) {
             double t = i / (double) SAMPLE_RATE;
-            double f = fStart + t * (fEnd - fStart) / duration;
-            double amplitude = volume * Math.exp(-5 * t);
-            samples[i] = amplitude * Math.sin(2 * Math.PI * f * t);
+            double freq = f1 + (f0 - f1) * Math.exp(-20 * t);
+            double env = (t < attackTime) ? t / attackTime : Math.exp(-3 * (t - attackTime));
+            double click = (t < 0.005) ? (Math.random() * 0.1) : 0.0;
+            samples[i] = 1.40*volume * env * Math.sin(2 * Math.PI * freq * t) + click;
         }
-
         return samples;
     }
+
 }
