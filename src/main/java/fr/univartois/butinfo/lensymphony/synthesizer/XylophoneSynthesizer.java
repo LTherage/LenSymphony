@@ -49,27 +49,29 @@ public class XylophoneSynthesizer implements NoteSynthesizer {
      * @return an array of audio samples representing the xylophone sound
      */
 
-    @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo)  / 1000.0;
         int nSamples = (int) (SAMPLE_RATE * duration);
         double[] samples = new double[nSamples];
 
+
         double f = note.getFrequency();
-        int nHarmonics = Math.max(1, note.getNumHarmonics()); // au moins 1 harmonique
+        int nHarmonics = Math.max(1, note.getNumHarmonics());
+
 
         for (int j = 0; j < nSamples; j++) {
             double t = j / (double) SAMPLE_RATE;
-            double env = Math.exp(-3 * t); // enveloppe exponentielle
+            double env = Math.exp(-3 * t);
             double sum = 0;
+
 
             for (int i = 1; i <= nHarmonics; i++) {
                 sum += Math.sin(2 * Math.PI * 2 * i * f * t) * Math.exp(-(2 * i + 1));
             }
-
-            samples[j] = volume * env * sum / nHarmonics;
+            samples[j] = 15 * volume * env * sum / nHarmonics;
         }
-
         return samples;
     }
+
+
 }
