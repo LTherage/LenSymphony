@@ -24,9 +24,9 @@ public class Audio implements MusicSynthesizer {
     private final List<Note> notes = new ArrayList<>();
     private final NoteSynthesizer synthesizer;
     private double[] samples;
-    private double volume = 0.8;
-    private String waveform = "sine";
-    private int tempo = 60;
+    public double volume = 0.8;
+    public String waveform = "sine";
+    public int tempo = 60;
 
     /**
      * Constructs an Audio object from a MusicXML file.
