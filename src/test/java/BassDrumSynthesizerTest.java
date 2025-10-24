@@ -49,9 +49,12 @@ public class BassDrumSynthesizerTest {
         assertNotNull(samples, "Synthesized samples should not be null.");
         assertTrue(samples.length > 0, "Synthesized samples array should not be empty.");
 
-
+        double maxSample = 0;
         for (double sample : samples) {
-            assertNotEquals(Math.abs(sample) <= volume, "Sample value should be within [-volume, volume]");
+            maxSample = Math.max(maxSample, Math.abs(sample));
         }
+
+        assertTrue(maxSample < 5 * volume, "Sample values are unexpectedly high.");
     }
+
 }

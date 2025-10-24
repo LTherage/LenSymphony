@@ -1,6 +1,8 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
+
 import fr.univartois.butinfo.lensymphony.notes.Note;
+
 
 /**
  * BassDrumSynthesizer is a singleton class that synthesizes bass drum (kick drum) sounds.
@@ -19,18 +21,26 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @version 0.1.0
  */
 
+
 public class BassDrumSynthesizer implements NoteSynthesizer {
 
+
     /** The single instance of the BassDrumSynthesizer. */
+
 
     private static BassDrumSynthesizer instance;
     /** Starting frequency of the bass drum (Hz). */
 
+
     private final double fStart;
+
 
     /** Ending frequency of the bass drum (Hz). */
 
+
     private final double fEnd;
+
+
 
 
     /**
@@ -40,10 +50,12 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
      * @param fEnd Ending frequency (Hz)
      */
 
+
     private BassDrumSynthesizer(double fStart, double fEnd) {
         this.fStart = fStart;
         this.fEnd = fEnd;
     }
+
 
     /**
      * Returns the unique instance of BassDrumSynthesizer.
@@ -53,12 +65,14 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
      * @return the singleton instance of BassDrumSynthesizer
      */
 
+
     public static BassDrumSynthesizer getInstance() {
         if (instance == null) {
             instance = new BassDrumSynthesizer(60, 40);
         }
         return instance;
     }
+
 
     /**
      * Synthesizes audio samples for the given note, using exponential decay
@@ -70,6 +84,8 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
      * @return an array of audio samples representing the synthesized bass drum
      */
 
+
+    @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double duration = note.getDuration(tempo) / 1000.0;
         int sampleCount = (int) (SAMPLE_RATE * duration);
@@ -86,5 +102,5 @@ public class BassDrumSynthesizer implements NoteSynthesizer {
         }
         return samples;
     }
-
 }
+

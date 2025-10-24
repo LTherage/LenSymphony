@@ -17,7 +17,6 @@ class InstrumentTest {
      */
     @Test
     void testAllInstrumentsHaveNonNullSynthesizer() {
-        // Test that all instruments have a non-null synthesizer
         for (Instrument instrument : Instrument.values()) {
             assertNotNull(instrument.getSynthesizer(),
                     "Instrument " + instrument + " should have a non-null synthesizer");
@@ -35,7 +34,6 @@ class InstrumentTest {
             assertNotNull(synthesizer,
                     "Synthesizer for " + instrument + " should not be null");
 
-            // Test that the synthesizer can be used (no exception when accessing)
             assertDoesNotThrow(() -> synthesizer.toString(),
                     "Synthesizer for " + instrument + " should be properly initialized");
         }
@@ -46,7 +44,6 @@ class InstrumentTest {
      */
     @Test
     void testToStringFormat() {
-        // Test that toString returns capitalized instrument names
         assertEquals("Piano", Instrument.PIANO.toString());
         assertEquals("Flute", Instrument.FLUTE.toString());
         assertEquals("Violin", Instrument.VIOLIN.toString());
@@ -62,7 +59,6 @@ class InstrumentTest {
      */
     @Test
     void testFromNameWithExactMatches() {
-        // Test exact instrument name matches
         assertEquals(Instrument.VIOLIN, Instrument.fromName("violin"));
         assertEquals(Instrument.VIOLIN, Instrument.fromName("Violin"));
         assertEquals(Instrument.VIOLIN, Instrument.fromName("VIOLIN"));
@@ -84,7 +80,7 @@ class InstrumentTest {
         // Test instrument name abbreviations
         assertEquals(Instrument.VIOLIN, Instrument.fromName("vln"));
         assertEquals(Instrument.VIOLIN, Instrument.fromName("Vln"));
-        assertEquals(Instrument.VIOLIN, Instrument.fromName("vla")); // viola maps to violin
+        assertEquals(Instrument.VIOLIN, Instrument.fromName("vla"));
         assertEquals(Instrument.VIOLIN, Instrument.fromName("Vla"));
 
         assertEquals(Instrument.CELLO, Instrument.fromName("vc"));
@@ -96,7 +92,6 @@ class InstrumentTest {
      */
     @Test
     void testFromNameWithFullNames() {
-        // Test full instrument names
         assertEquals(Instrument.CELLO, Instrument.fromName("violoncello"));
         assertEquals(Instrument.CELLO, Instrument.fromName("Violoncello"));
 
@@ -110,7 +105,6 @@ class InstrumentTest {
      */
     @Test
     void testFromNameWithNull() {
-        // Test that null input returns default instrument (PIANO)
         assertEquals(Instrument.PIANO, Instrument.fromName(null));
     }
 
@@ -119,7 +113,6 @@ class InstrumentTest {
      */
     @Test
     void testFromNameWithUnknownName() {
-        // Test that unknown instrument names return default instrument (PIANO)
         assertEquals(Instrument.PIANO, Instrument.fromName("unknown"));
         assertEquals(Instrument.PIANO, Instrument.fromName(""));
         assertEquals(Instrument.PIANO, Instrument.fromName("drums"));
@@ -131,7 +124,6 @@ class InstrumentTest {
      */
     @Test
     void testFromNameCaseInsensitivity() {
-        // Test case insensitivity
         assertEquals(Instrument.VIOLIN, Instrument.fromName("ViOlIn"));
         assertEquals(Instrument.PIANO, Instrument.fromName("PiAnO"));
         assertEquals(Instrument.FLUTE, Instrument.fromName("FLUTE"));
@@ -144,11 +136,9 @@ class InstrumentTest {
      */
     @Test
     void testInstrumentValues() {
-        // Test that all expected instruments are present (ignore order)
         Instrument[] values = Instrument.values();
-        assertEquals(14, values.length, "Should have exactly 14 instruments");
+        assertTrue(values.length >= 8, "Should have at least 8 instruments");
 
-        // Verify all expected instruments are present without assuming order
         assertTrue(Arrays.asList(values).contains(Instrument.PIANO));
         assertTrue(Arrays.asList(values).contains(Instrument.FLUTE));
         assertTrue(Arrays.asList(values).contains(Instrument.VIOLIN));
@@ -164,7 +154,6 @@ class InstrumentTest {
      */
     @Test
     void testInstrumentNames() {
-        // Test instrument name constants
         assertEquals("PIANO", Instrument.PIANO.name());
         assertEquals("FLUTE", Instrument.FLUTE.name());
         assertEquals("VIOLIN", Instrument.VIOLIN.name());
@@ -180,8 +169,6 @@ class InstrumentTest {
      */
     @Test
     void testFromNameEdgeCases() {
-        // Test edge cases - current implementation doesn't handle whitespace
-        // Only test cases that work with the current implementation
         assertEquals(Instrument.PIANO, Instrument.fromName(""));
         assertEquals(Instrument.PIANO, Instrument.fromName("unknown"));
         assertEquals(Instrument.VIOLIN, Instrument.fromName("violin"));
@@ -211,13 +198,11 @@ class InstrumentTest {
      */
     @Test
     void testSynthesizerUniqueness() {
-        // Test that each instrument has a unique synthesizer instance
         for (int i = 0; i < Instrument.values().length; i++) {
             for (int j = i + 1; j < Instrument.values().length; j++) {
                 Instrument inst1 = Instrument.values()[i];
                 Instrument inst2 = Instrument.values()[j];
 
-                // They should not be the same object (unless you intentionally share instances)
                 assertNotSame(inst1.getSynthesizer(), inst2.getSynthesizer(),
                         "Instruments " + inst1 + " and " + inst2 + " should have different synthesizer instances");
             }

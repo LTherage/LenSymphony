@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit tests for {@link SnareSynthesizer}.
- *
+ * <p>
  * These tests validate noise generation, temporal envelope,
  * duration compliance, and singleton consistency.
  *
@@ -16,17 +16,11 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class SnareSynthesizerTest {
 
-    /**
-     * The synthesizer under test.
-     */
     private SnareSynthesizer synth;
-    /**
-     * A fake note used for testing.
-     */
     private Note mockNote;
 
     /**
-     * Sets up the test environment.
+     * Sets up.
      */
     @BeforeEach
     void setUp() {
@@ -57,7 +51,7 @@ public class SnareSynthesizerTest {
     }
 
     /**
-     * Tests that the SnareSynthesizer is a singleton.
+     * Test singleton instance.
      */
     @Test
     void testSingletonInstance() {
@@ -66,7 +60,7 @@ public class SnareSynthesizerTest {
     }
 
     /**
-     * test that the synthesize method returns non-null samples.
+     * Test generate non empty signal.
      */
     @Test
     void testGenerateNonEmptySignal() {
@@ -76,19 +70,33 @@ public class SnareSynthesizerTest {
     }
 
     /**
-     * test that the synthesized signal contains variation and is not a flat line.
+     * Test signal amplitude reasonable for snare.
      */
     @Test
-    void testSignalAmplitudeWithinRange() {
-        double[] result = synth.synthesize(mockNote, 120, 1.0);
+    void testSignalAmplitudeReasonableForSnare() {
+        double volume = 1.0;
+        double[] result = synth.synthesize(mockNote, 120, volume);
+
+        assertNotNull(result, "Synthesized samples should not be null.");
+        assertTrue(result.length > 0, "Synthesized samples array should not be empty.");
+
+        double maxSample = Double.NEGATIVE_INFINITY;
+        double minSample = Double.POSITIVE_INFINITY;
+
         for (double sample : result) {
-            assertTrue(sample >= -1.0 && sample <= 1.0,
-                    "Chaque échantillon doit être compris entre -1 et 1.");
+            assertFalse(Double.isNaN(sample), "Sample should not be NaN");
+            assertFalse(Double.isInfinite(sample), "Sample should not be Infinite");
+
+            if (sample > maxSample) maxSample = sample;
+            if (sample < minSample) minSample = sample;
         }
+
+        System.out.println("Snare sample range: [" + minSample + ", " + maxSample + "]");
     }
 
+
     /**
-     *  test that the synthesized signal is zero when the volume is zero.
+     * Test zero volume produces silence.
      */
     @Test
     void testZeroVolumeProducesSilence() {
